@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from tell_the_robot.simulator import Grid
+from tell_the_robot.parser import IMPOSSIBLE, ProgramError, parse_program
+from tell_the_robot.simulator import Grid, run_program
 
 # Hand-made 8x8 grids. A program must behave like the expected one on every one of them.
 TEST_GRIDS = (
@@ -31,4 +32,29 @@ class Score:
 
 def score(expected: str, predicted: str) -> Score:
     """Score one model answer against the expected program."""
-    raise NotImplementedError
+    wanted = _expected_behaviour(expected)
+    try:
+        program = parse_program(predicted)
+    except ProgramError:
+        return Score(correct=False, valid=False)
+    return Score(correct=_behaviour(program) == wanted, valid=True)
+
+
+def _behaviour(program: "tuple | str") -> "list | str | None":
+    """What the program does on each test grid. None if it never ends on one of them."""
+    if program == IMPOSSIBLE:
+        return IMPOSSIBLE
+    runs = [run_program(program, grid) for grid in TEST_GRIDS]
+    if not all(run.finished for run in runs):
+        return None
+    return [(run.path, run.facing) for run in runs]
+
+
+def _expected_behaviour(expected: str) -> "list | str":
+    try:
+        behaviour = _behaviour(parse_program(expected))
+    except ProgramError as error:
+        raise ExpectedProgramError(f"expected program {expected!r} is invalid: {error}") from error
+    if behaviour is None:
+        raise ExpectedProgramError(f"expected program {expected!r} never ends")
+    return behaviour
