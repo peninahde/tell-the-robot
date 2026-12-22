@@ -89,10 +89,12 @@ class _Parser:
         self._expect("}")
         return body
 
-    def _condition(self) -> "str | Not":
+    def _condition(self, depth: int = 0) -> "str | Not":
         word = self._take("a condition")
         if word == "NOT":
-            return Not(self._condition())
+            if depth >= MAX_NESTING:
+                raise ProgramError(f"NOT is repeated more than {MAX_NESTING} times")
+            return Not(self._condition(depth + 1))
         if word in _WALL_CONDITIONS:
             return word
         raise ProgramError(f"expected a condition, found {word!r}")
