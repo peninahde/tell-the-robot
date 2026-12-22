@@ -57,3 +57,20 @@ Blocks can be nested and cannot be empty.
 The predicted and expected programs are both run on the same set of test grids. The answer is
 correct only if the robot visits the same squares in the same order and ends facing the same
 way on every grid. When the expected answer is `IMPOSSIBLE`, the model must answer `IMPOSSIBLE`.
+
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+cp .env.example .env
+```
+
+## Tests
+
+The tests run offline and need no API key.
+
+```bash
+uv run pytest
+```
