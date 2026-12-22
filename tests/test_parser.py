@@ -86,3 +86,8 @@ def test_absurdly_deep_nesting_is_an_invalid_program_not_a_crash():
     text = "REPEAT 2 { " * 500 + "MOVE" + " }" * 500
     with pytest.raises(ProgramError):
         parse_program(text)
+
+
+def test_endlessly_repeated_not_is_an_invalid_program_not_a_crash():
+    with pytest.raises(ProgramError):
+        parse_program("UNTIL " + "NOT " * 5000 + "WALL_AHEAD { MOVE }")
