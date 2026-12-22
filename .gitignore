@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded base-model weights and caches (the trained adapter is kept)
+models/
+.cache/
+
+# Logs and system files
+logs/
+*.log
+.DS_Store
