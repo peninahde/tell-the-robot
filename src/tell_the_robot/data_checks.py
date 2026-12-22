@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 
 from tell_the_robot.parser import IMPOSSIBLE, ProgramError, parse_program
-from tell_the_robot.scorer import _behaviour
+from tell_the_robot.scorer import behaviour_of
 
 CATEGORIES = ("simple", "repeat", "until", "if", "combined", "impossible")
 SPLIT_SIZES = {"train": (100, 300), "validation": (20, None), "test": (30, None)}
@@ -71,7 +71,7 @@ def _subject(example: Example) -> tuple:
         if not example.request:
             raise ValueError("is IMPOSSIBLE but names no request")
         return ("request", example.request.strip().lower())
-    behaviour = _behaviour(program)
+    behaviour = behaviour_of(program)
     if behaviour is None:
         raise ValueError("has a program that never ends")
     return ("behaviour", tuple(behaviour))

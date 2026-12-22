@@ -37,10 +37,10 @@ def score(expected: str, predicted: str) -> Score:
         program = parse_program(predicted)
     except ProgramError:
         return Score(correct=False, valid=False)
-    return Score(correct=_behaviour(program) == wanted, valid=True)
+    return Score(correct=behaviour_of(program) == wanted, valid=True)
 
 
-def _behaviour(program: "tuple | str") -> "list | str | None":
+def behaviour_of(program: "tuple | str") -> "list | str | None":
     """What the program does on each test grid. None if it never ends on one of them."""
     if program == IMPOSSIBLE:
         return IMPOSSIBLE
@@ -52,7 +52,7 @@ def _behaviour(program: "tuple | str") -> "list | str | None":
 
 def _expected_behaviour(expected: str) -> "list | str":
     try:
-        behaviour = _behaviour(parse_program(expected))
+        behaviour = behaviour_of(parse_program(expected))
     except ProgramError as error:
         raise ExpectedProgramError(f"expected program {expected!r} is invalid: {error}") from error
     if behaviour is None:
