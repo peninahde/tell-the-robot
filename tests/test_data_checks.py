@@ -5,9 +5,9 @@ from tell_the_robot.data_checks import CATEGORIES, Example, check_examples, chec
 PROGRAMS = {
     "train": ["MOVE", "REPEAT 3 { MOVE }", "UNTIL WALL_AHEAD { MOVE }",
               "IF WALL_AHEAD { LEFT } ELSE { MOVE }", "REPEAT 4 { REPEAT 2 { MOVE } RIGHT }", "IMPOSSIBLE"],
-    "validation": ["BACK", "REPEAT 3 { BACK }", "UNTIL WALL_LEFT { MOVE }",
+    "validation": ["BACK", "REPEAT 3 { BACK }", "UNTIL WALL_AHEAD { MOVE } RIGHT",
                    "IF WALL_LEFT { RIGHT }", "LEFT UNTIL WALL_AHEAD { MOVE }", "IMPOSSIBLE"],
-    "test": ["RIGHT", "REPEAT 2 { LEFT MOVE }", "UNTIL WALL_RIGHT { MOVE }",
+    "test": ["RIGHT", "REPEAT 2 { LEFT MOVE }", "UNTIL WALL_AHEAD { MOVE } LEFT",
              "IF WALL_RIGHT { LEFT }", "UNTIL WALL_AHEAD { MOVE } LEFT LEFT", "IMPOSSIBLE"],
 }
 
