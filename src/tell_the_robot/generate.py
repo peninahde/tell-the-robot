@@ -33,7 +33,7 @@ SETTINGS = {"temperature": 0.9, "max_tokens": 4000, "reasoning": {"enabled": Fal
 PER_CATEGORY = {"test": 8, "validation": 6, "train": 40}  # 48 / 36 / 240 over six categories
 BATCH_SIZE = 20
 MAX_PER_SUBJECT = 2  # more paraphrases of one thing would only teach repetition
-MAX_CALLS = 40
+MAX_CALLS = 60
 SPLIT_SEED = 1932
 
 SYSTEM_PROMPT = """You write training data for a model that turns one English instruction into a \
@@ -52,6 +52,8 @@ Rules:
 - A square with no turn direction given turns right.
 - Moving into a wall does nothing. Never write a loop that could run forever.
 - The program must do exactly what the instruction says, on any grid. No extra commands.
+- Never add an IF, UNTIL or condition that the instruction does not state. "Only if it is clear" \
+must be checked right before each step it applies to, facing the way the robot will go.
 
 Write natural instructions, varied in wording and length, as different people would say them.
 For IMPOSSIBLE, "request" names the unsupported thing in a few words (such as "jump"); \
@@ -59,7 +61,9 @@ otherwise "request" is an empty string."""
 
 CATEGORY_BRIEFS = {
     "simple": "only MOVE, BACK, LEFT and RIGHT, with no blocks. Vary the length from 1 to 6 commands.",
-    "repeat": "use REPEAT, with no UNTIL or IF. Vary the counts, the bodies and what comes before and after.",
+    "repeat": "use REPEAT, with no UNTIL or IF. At least 14 of the 20 must repeat two or more commands "
+              "together: squares, rectangles, stairs, zigzags, U-shaped paths, nested repeats. Describe "
+              "the shape or pattern the way a person would. Vary counts and what comes before and after.",
     "until": "use UNTIL, with no IF. Vary the condition and add different turns or steps before and after.",
     "if": "use IF, sometimes with ELSE, with no UNTIL. Vary the condition and both blocks.",
     "combined": "combine at least two of REPEAT, UNTIL and IF.",
