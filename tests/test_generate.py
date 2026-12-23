@@ -70,6 +70,14 @@ def test_generation_stops_with_an_error_at_the_call_limit():
     assert model.calls == 2
 
 
+def test_generation_stops_when_the_model_only_repeats_itself():
+    reply = FakeModel()([None, {"content": generate.CATEGORY_BRIEFS["simple"]}])
+    calls = []
+    with pytest.raises(generate.GenerationError, match="added nothing new to simple"):
+        generate.generate(lambda messages: calls.append(messages) or reply)
+    assert len(calls) == 1 + generate.MAX_STALLED_CALLS
+
+
 def test_a_dry_run_shows_the_model_and_calls_nothing(monkeypatch, capsys):
     monkeypatch.setattr(generate, "call_openrouter", lambda *args: pytest.fail("called the API"))
     assert generate.main(["--dry-run"]) == 0

@@ -70,7 +70,7 @@ cp .env.example .env
 
 ## Generating the data
 
-The three splits are written by `deepseek/deepseek-v4.1-flash-1214` through OpenRouter:
+The three splits are written by `meta/muse-glimmer-1.5` through OpenRouter:
 240 training, 36 validation and 48 test examples over six categories.
 
 ```bash

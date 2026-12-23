@@ -26,14 +26,15 @@ from tell_the_robot.parser import If, Repeat, Until, parse_program
 logger = logging.getLogger("tell_the_robot.generate")
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
-MODEL = "deepseek/deepseek-v4.1-flash-1214"
-PRICE_PER_MILLION = {"prompt": 0.019, "completion": 0.130}  # US dollars, 2026-12-23
-SETTINGS = {"temperature": 0.9, "max_tokens": 4000, "reasoning": {"enabled": False}}
+MODEL = "meta/muse-glimmer-1.5"
+PRICE_PER_MILLION = {"prompt": 0.30, "completion": 1.20}  # US dollars, 2026-12-23
+SETTINGS = {"temperature": 0.9, "max_tokens": 8000, "reasoning": {"effort": "low"}}
 
 PER_CATEGORY = {"test": 8, "validation": 6, "train": 40}  # 48 / 36 / 240 over six categories
 BATCH_SIZE = 20
 MAX_PER_SUBJECT = 2  # more paraphrases of one thing would only teach repetition
-MAX_CALLS = 60
+MAX_CALLS = 30
+MAX_STALLED_CALLS = 2  # calls in a row that add no new behaviour
 SPLIT_SEED = 1932
 
 SYSTEM_PROMPT = """You write training data for a model that turns one English instruction into a \
@@ -76,6 +77,21 @@ CATEGORY_BRIEFS = {
                   "Give every example a different request.",
 }
 
+# Variety comes from asking each batch for something else. Listing what we already have does
+# not work: a model can copy the list instead of avoiding it.
+FOCUS = {
+    "simple": ["mostly one or two commands", "going backward", "turning around", "five or six commands"],
+    "repeat": ["squares and rectangles", "stairs and zigzags", "U-shapes and nested repeats",
+               "backing up and turning on the spot", "patterns with a few steps before or after"],
+    "until": ["a wall ahead", "waiting for a gap on the left", "waiting for a gap on the right",
+              "going backward", "turning on the spot until the way is clear", "two loops in a row"],
+    "if": ["a wall ahead", "a wall on the left", "a wall on the right", "an open side", "no ELSE"],
+    "combined": ["REPEAT around IF", "REPEAT around UNTIL", "IF inside UNTIL", "IF around REPEAT",
+                 "UNTIL followed by IF", "shapes that react to walls"],
+    "impossible": ["moving in ways it cannot", "handling objects", "sensing, sound and light",
+                   "vague amounts", "distances, coordinates and compass directions"],
+}
+
 SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["examples"],
     "properties": {"examples": {"type": "array", "items": {
@@ -90,11 +106,11 @@ class GenerationError(RuntimeError):
     """The data could not be generated."""
 
 
-def build_messages(category: str, used: list[str]) -> list[dict]:
-    """The prompt for one batch. `used` are programs or requests we already have."""
-    request = f"Write {BATCH_SIZE} examples of this kind: {CATEGORY_BRIEFS[category]}"
-    if used:
-        request += "\nUse different ones from these:\n" + "\n".join(used)
+def build_messages(category: str, batch: int) -> list[dict]:
+    """The prompt for one batch. `batch` counts this category's calls and picks its focus."""
+    focus = FOCUS[category][batch % len(FOCUS[category])]
+    request = (f"Write {BATCH_SIZE} examples of this kind: {CATEGORY_BRIEFS[category]}\n"
+               f"In this batch, concentrate on: {focus}.")
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": request}]
 
 
@@ -178,15 +194,16 @@ def generate(ask, max_calls: int = MAX_CALLS) -> tuple[dict[str, list[Example]],
     seen_wordings = set()
     for category in CATEGORIES:
         collected, chosen = [], None
+        batch, known, stalled = 0, 0, 0
         # REPEAT 2 { MOVE } behaves like MOVE MOVE: skip what an earlier category already placed
         placed = {subject_of(e) for examples in splits.values() for e in examples}
         while chosen is None:
             if usage["calls"] >= max_calls:
                 raise GenerationError(f"call limit of {max_calls} reached while writing {category}")
-            used = sorted({e.request if category == "impossible" else e.program for e in collected})
             usage["calls"] += 1
             try:
-                response = ask(build_messages(category, used))
+                batch += 1
+                response = ask(build_messages(category, batch - 1))
                 items = json.loads(response["choices"][0]["message"]["content"])["examples"]
                 found = [usable(item, category) for item in items]
             except (urllib.error.URLError, TimeoutError, KeyError, TypeError,
@@ -201,8 +218,15 @@ def generate(ask, max_calls: int = MAX_CALLS) -> tuple[dict[str, list[Example]],
                 if wording not in seen_wordings:
                     seen_wordings.add(wording)
                     collected.append(example)
-            chosen = assign_splits([e for e in collected if subject_of(e) not in placed])
-            logger.info("call %d: %s has %d usable examples", usage["calls"], category, len(collected))
+            fresh = [e for e in collected if subject_of(e) not in placed]
+            chosen = assign_splits(fresh)
+            found_now = len({subject_of(e) for e in fresh})
+            logger.info("call %d: %s has %d usable examples, %d different behaviours",
+                        usage["calls"], category, len(fresh), found_now)
+            stalled = 0 if found_now > known else stalled + 1
+            known = found_now
+            if chosen is None and stalled >= MAX_STALLED_CALLS:
+                raise GenerationError(f"stopped: {stalled} calls in a row added nothing new to {category}")
         for split, examples in chosen.items():
             splits[split] += examples
 
@@ -220,7 +244,7 @@ def save(splits: dict[str, list[Example]], usage: dict, folder: Path) -> None:
     record = {"model": MODEL, "settings": SETTINGS, "generated_at": datetime.now(timezone.utc).isoformat(),
               "system_prompt": SYSTEM_PROMPT, "category_briefs": CATEGORY_BRIEFS,
               "batch_size": BATCH_SIZE, "max_per_subject": MAX_PER_SUBJECT,
-              "split_seed": SPLIT_SEED, "usage": usage}
+              "focus": FOCUS, "split_seed": SPLIT_SEED, "usage": usage}
     (folder / "generation.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 
 
@@ -242,7 +266,7 @@ def dry_run_report() -> str:
     lines = [f"Model: {MODEL}", f"Settings: {SETTINGS}", f"Target sizes: {total}",
              f"At most {MAX_CALLS} calls, about ${worst:.3f} at the very most", "",
              "--- system prompt ---", SYSTEM_PROMPT, "", "--- one request per category ---"]
-    lines += [build_messages(category, [])[1]["content"] for category in CATEGORIES]
+    lines += [build_messages(category, 0)[1]["content"] for category in CATEGORIES]
     return "\n".join(lines)
 
 
