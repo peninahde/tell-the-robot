@@ -1,0 +1,54 @@
+"""Run a model over one split and save every answer with its summary.
+
+    uv run python -m tell_the_robot.evaluate --prompt rules
+"""
+
+import argparse
+import json
+import logging
+from dataclasses import asdict
+from pathlib import Path
+
+from tell_the_robot import model as base
+from tell_the_robot.logging_setup import setup_logging
+from tell_the_robot.prompts import VARIANTS, build_messages
+from tell_the_robot.summary import Answer, summarize
+
+logger = logging.getLogger("tell_the_robot.evaluate")
+
+
+def main(argv: "list[str] | None" = None) -> int:
+    parser = argparse.ArgumentParser(description="Score a model on one split.")
+    parser.add_argument("--prompt", choices=VARIANTS, required=True)
+    parser.add_argument("--split", choices=("validation", "test"), default="validation")
+    args = parser.parse_args(argv)
+    setup_logging()
+
+    train = json.loads(Path("data/train.json").read_text(encoding="utf-8"))
+    rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
+    model, tokenizer = base.load()
+    answers = []
+    for number, row in enumerate(rows, 1):
+        reply, seconds = base.generate(model, tokenizer,
+                                       build_messages(args.prompt, row["instruction"], train))
+        answers.append(Answer(row["instruction"], row["program"], reply, seconds))
+        logger.info("%d/%d %.1fs input=%r output=%r", number, len(rows), seconds,
+                    row["instruction"], reply[:200])
+
+    summary = summarize(answers)
+    report = {"model": base.MODEL_ID, "revision": base.REVISION, "adapter": None,
+              "prompt": args.prompt, "system_prompt": build_messages(args.prompt, "", train)[:-1],
+              "decoding": base.DECODING, "split": args.split,
+              "count": summary.count, "correct": summary.correct, "score": summary.score,
+              "average_seconds": summary.average_seconds,
+              "answers": [asdict(a) | {"correct": a not in summary.failed} for a in answers]}
+    path = Path("results") / f"original_{args.prompt}_{args.split}.json"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    logger.info("%s on %s: %d of %d correct, %.1fs per input; saved %s", args.prompt, args.split,
+                summary.correct, summary.count, summary.average_seconds, path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
