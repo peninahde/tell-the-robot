@@ -54,6 +54,11 @@ Rules:
 - The program must do exactly what the instruction says, on any grid. No extra commands.
 - Never add an IF, UNTIL or condition that the instruction does not state. "Only if it is clear" \
 must be checked right before each step it applies to, facing the way the robot will go.
+- "Back up until ..." repeats BACK inside the loop: UNTIL condition { BACK }. Never write MOVE there.
+- A shape described in full is drawn in full: every side, as many times as asked. A rectangle has \
+four sides. Every step and turn the instruction mentions appears in the program, and nothing else.
+- Only write instructions that can be read one way. Never use "a couple", "whole thing" or \
+"repeat this until".
 
 Write natural instructions, varied in wording and length, as different people would say them.
 For IMPOSSIBLE, "request" names the unsupported thing in a few words (such as "jump"); \
