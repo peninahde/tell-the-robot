@@ -62,6 +62,9 @@ def main(argv: "list[str] | None" = None) -> int:
     model = get_peft_model(model, LoraConfig(
         r=SETTINGS["lora_rank"], lora_alpha=config["alpha"], lora_dropout=config["dropout"],
         target_modules=SETTINGS["target_modules"], task_type="CAUSAL_LM"))
+    # Recompute activations in the backward pass instead of keeping them: less memory, slower.
+    model.enable_input_require_grads()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     trainable, total = model.get_nb_trainable_parameters()
     logger.info("training %d of %d weights", trainable, total)
 
@@ -82,7 +85,7 @@ def main(argv: "list[str] | None" = None) -> int:
               "hardware": f"{platform.machine()}, {platform.system()} {platform.release()}, "
                           f"{model.device.type}, torch {torch.__version__}",
               "epochs": []}
-    started = time.perf_counter()
+    started, peak = time.perf_counter(), 0
     for epoch in range(1, args.epochs + 1):
         model.train()
         order = random.sample(examples, len(examples))
@@ -94,14 +97,18 @@ def main(argv: "list[str] | None" = None) -> int:
             if step % args.accumulate == 0 or step == len(order):
                 optimizer.step()
                 optimizer.zero_grad()
+            if model.device.type == "mps":
+                torch.mps.empty_cache()  # hand freed memory back to the Mac
+                peak = max(peak, torch.mps.driver_allocated_memory())
         model.eval()
         with torch.no_grad():
             checked = [model(**example, use_cache=False).loss.item() for example in checks]
         record["epochs"].append({"epoch": epoch, "training_loss": sum(losses) / len(losses),
                                  "validation_loss": sum(checked) / len(checked),
-                                 "seconds_so_far": time.perf_counter() - started})
+                                 "seconds_so_far": time.perf_counter() - started,
+                                 "gpu_memory_gb_between_steps": peak / 1e9})
         logger.info("epoch %(epoch)d: training loss %(training_loss).4f, validation loss "
-                    "%(validation_loss).4f, %(seconds_so_far).0fs", record["epochs"][-1])
+                    "%(validation_loss).4f, %(seconds_so_far).0fs, %(gpu_memory_gb_between_steps).1f GB", record["epochs"][-1])
         model.save_pretrained(args.out / f"epoch_{epoch}")
         (args.out / "training_record.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return 0
