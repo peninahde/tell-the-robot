@@ -1,0 +1,168 @@
+{
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+  "adapter": "models/tiny/epoch_5",
+  "prompt": "rules_chat_examples",
+  "system_prompt": [
+    {
+      "role": "system",
+      "content": "You turn English instructions into programs for a robot on a square grid. The model never sees the map.\n\nThe language:\nMOVE (forward one square), BACK (backward one square, no turning), LEFT, RIGHT (turn on the spot)\nREPEAT n { ... }   n is 2 to 20\nUNTIL condition { ... }   repeat the block until the condition is true\nIF condition { ... }   and   IF condition { ... } ELSE { ... }\nConditions: WALL_AHEAD, WALL_LEFT, WALL_RIGHT, NOT condition. A wall is the grid edge or a blocked square.\nIMPOSSIBLE (alone) when the robot cannot do what was asked.\n\nRules:\n- Vague amounts (\"a bit\", \"a few\") are IMPOSSIBLE.\n- A square with no turn direction given turns right.\n- Moving into a wall does nothing. Never write a loop that could run forever.\n- The program must do exactly what the instruction says, on any grid. No extra commands.\n- Never add an IF, UNTIL or condition that the instruction does not state. \"Only if it is clear\" must be checked right before each step it applies to, facing the way the robot will go.\n- \"Back up until ...\" repeats BACK inside the loop: UNTIL condition { BACK }. Never write MOVE there.\n- A shape described in full is drawn in full: every side, as many times as asked. A rectangle has four sides. Every step and turn the instruction mentions appears in the program, and nothing else.\n- Only write instructions that can be read one way. Never use \"a couple\", \"whole thing\" or \"repeat this until\".\n\nReply with the program only, on one line, with no explanation."
+    },
+    {
+      "role": "user",
+      "content": "Move forward, turn left, move forward, turn left, move forward, and turn left."
+    },
+    {
+      "role": "assistant",
+      "content": "MOVE LEFT MOVE LEFT MOVE LEFT"
+    },
+    {
+      "role": "user",
+      "content": "Build stairs going the other way, 6 steps, one forward and one to the left each time."
+    },
+    {
+      "role": "assistant",
+      "content": "REPEAT 6 { MOVE LEFT MOVE RIGHT }"
+    },
+    {
+      "role": "user",
+      "content": "Go forward two squares, turn left, go forward once, then keep going forward until the right-hand side is clear. Finally turn right and go forward three squares."
+    },
+    {
+      "role": "assistant",
+      "content": "REPEAT 2 { MOVE } LEFT MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 3 { MOVE }"
+    },
+    {
+      "role": "user",
+      "content": "If the right is clear, move forward. If the right has a wall, turn left, move forward, and turn right."
+    },
+    {
+      "role": "assistant",
+      "content": "IF NOT WALL_RIGHT { MOVE } ELSE { LEFT MOVE RIGHT }"
+    },
+    {
+      "role": "user",
+      "content": "Five times, go straight until you can't go any further, then step back one square and turn left."
+    },
+    {
+      "role": "assistant",
+      "content": "REPEAT 5 { UNTIL WALL_AHEAD { MOVE } BACK LEFT }"
+    },
+    {
+      "role": "user",
+      "content": "Take the key from the table and hand it to me."
+    },
+    {
+      "role": "assistant",
+      "content": "IMPOSSIBLE"
+    }
+  ],
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 150,
+    "repetition_penalty": 1.0
+  },
+  "split": "tiny",
+  "count": 12,
+  "correct": 12,
+  "score": 1.0,
+  "average_seconds": 2.1686800175909107,
+  "answers": [
+    {
+      "instruction": "Move ahead, turn right, back up, turn left, go forward, and turn right.",
+      "expected": "MOVE RIGHT BACK LEFT MOVE RIGHT",
+      "answer": "MOVE RIGHT BACK LEFT MOVE RIGHT",
+      "seconds": 1.7201100420206785,
+      "reply": "MOVE RIGHT BACK LEFT MOVE RIGHT",
+      "correct": true
+    },
+    {
+      "instruction": "Go back four squares straight.",
+      "expected": "BACK BACK BACK BACK",
+      "answer": "BACK BACK BACK BACK",
+      "seconds": 1.504177000024356,
+      "reply": "BACK BACK BACK BACK",
+      "correct": true
+    },
+    {
+      "instruction": "After turning right once, climb a staircase of 8 small steps.",
+      "expected": "RIGHT REPEAT 8 { MOVE RIGHT MOVE LEFT }",
+      "answer": "RIGHT REPEAT 8 { MOVE RIGHT MOVE LEFT }",
+      "seconds": 2.040482082986273,
+      "reply": "RIGHT REPEAT 8 { MOVE RIGHT MOVE LEFT }",
+      "correct": true
+    },
+    {
+      "instruction": "Back up 2, turn right, back up 2, turn right, back up 2, turn right, back up 2 — a backward square of side 2.",
+      "expected": "REPEAT 4 { REPEAT 2 { BACK } RIGHT }",
+      "answer": "REPEAT 4 { REPEAT 2 { BACK } RIGHT }",
+      "seconds": 2.1605134590063244,
+      "reply": "REPEAT 4 { REPEAT 2 { BACK } RIGHT }",
+      "correct": true
+    },
+    {
+      "instruction": "Turn left twice, move forward once, and continue forward until your right is clear. Then turn right and move forward twice.",
+      "expected": "REPEAT 2 { LEFT } MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
+      "answer": "REPEAT 2 { LEFT } MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
+      "seconds": 2.8875879590632394,
+      "reply": "REPEAT 2 { LEFT } MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
+      "correct": true
+    },
+    {
+      "instruction": "Turn right twice, move forward once, and walk forward until a gap opens up on the right. Then turn right and walk forward two squares.",
+      "expected": "REPEAT 2 { RIGHT } MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
+      "answer": "REPEAT 2 { RIGHT } MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
+      "seconds": 2.8644902089145035,
+      "reply": "REPEAT 2 { RIGHT } MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
+      "correct": true
+    },
+    {
+      "instruction": "Left wall check: walled, so move forward three times; open, so back up once.",
+      "expected": "IF WALL_LEFT { MOVE MOVE MOVE } ELSE { BACK }",
+      "answer": "IF WALL_LEFT { MOVE MOVE MOVE } ELSE { BACK }",
+      "seconds": 2.1853753750910982,
+      "reply": "IF WALL_LEFT { MOVE MOVE MOVE } ELSE { BACK }",
+      "correct": true
+    },
+    {
+      "instruction": "Is the left blocked? If yes, go forward and turn left. If no, go forward and turn right.",
+      "expected": "IF WALL_LEFT { MOVE LEFT } ELSE { MOVE RIGHT }",
+      "answer": "IF WALL_LEFT { MOVE LEFT } ELSE { MOVE RIGHT }",
+      "seconds": 2.0328557920875028,
+      "reply": "IF WALL_LEFT { MOVE LEFT } ELSE { MOVE RIGHT }",
+      "correct": true
+    },
+    {
+      "instruction": "Look to your left. If it's clear, repeat moving forward and turning left three times. If it's blocked, repeat moving forward and turning right three times.",
+      "expected": "IF NOT WALL_LEFT { REPEAT 3 { MOVE LEFT } } ELSE { REPEAT 3 { MOVE RIGHT } }",
+      "answer": "IF NOT WALL_LEFT { REPEAT 3 { MOVE LEFT } } ELSE { REPEAT 3 { MOVE RIGHT } }",
+      "seconds": 2.780536458012648,
+      "reply": "IF NOT WALL_LEFT { REPEAT 3 { MOVE LEFT } } ELSE { REPEAT 3 { MOVE RIGHT } }",
+      "correct": true
+    },
+    {
+      "instruction": "Do the following three times in a row: go forward until a wall blocks the way, turn right, go forward until a wall blocks the way, and if a wall is on your left turn right.",
+      "expected": "REPEAT 3 { UNTIL WALL_AHEAD { MOVE } RIGHT UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } }",
+      "answer": "REPEAT 3 { UNTIL WALL_AHEAD { MOVE } RIGHT UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } }",
+      "seconds": 2.995869042002596,
+      "reply": "REPEAT 3 { UNTIL WALL_AHEAD { MOVE } RIGHT UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } }",
+      "correct": true
+    },
+    {
+      "instruction": "Turn left if you see a blue square ahead of you.",
+      "expected": "IMPOSSIBLE",
+      "answer": "IMPOSSIBLE",
+      "seconds": 1.5674786668969318,
+      "reply": "IMPOSSIBLE",
+      "correct": true
+    },
+    {
+      "instruction": "Throw the ball as far as you can.",
+      "expected": "IMPOSSIBLE",
+      "answer": "IMPOSSIBLE",
+      "seconds": 1.2846841249847785,
+      "reply": "IMPOSSIBLE",
+      "correct": true
+    }
+  ]
+}

@@ -32,6 +32,7 @@ def main(argv: "list[str] | None" = None) -> int:
     rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
     if args.tiny:
         rows = tiny_subset(train)
+    split = "tiny" if args.tiny else args.split  # "tiny" is a few training examples
     model, tokenizer = base.load(args.adapter)
     answers, replies = [], []
     for number, row in enumerate(rows, 1):
@@ -45,17 +46,16 @@ def main(argv: "list[str] | None" = None) -> int:
     summary = summarize(answers)
     report = {"model": base.MODEL_ID, "revision": base.REVISION, "adapter": args.adapter,
               "prompt": args.prompt, "system_prompt": build_messages(args.prompt, "", train)[:-1],
-              "decoding": base.DECODING, "split": args.split,
+              "decoding": base.DECODING, "split": split,
               "count": summary.count, "correct": summary.correct, "score": summary.score,
               "average_seconds": summary.average_seconds,
               "answers": [asdict(a) | {"reply": r, "correct": a not in summary.failed}
                           for a, r in zip(answers, replies)]}
     who = "adapted" if args.adapter else "original"
-    split = "tiny" if args.tiny else args.split
     path = Path("results") / f"{who}_{args.prompt}_{split}_first_line.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    logger.info("%s on %s: %d of %d correct, %.1fs per input; saved %s", args.prompt, args.split,
+    logger.info("%s on %s: %d of %d correct, %.1fs per input; saved %s", args.prompt, split,
                 summary.correct, summary.count, summary.average_seconds, path)
     return 0
 
