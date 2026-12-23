@@ -13,12 +13,15 @@ REVISION = "f72dfe953f534820b0cbbbff63b003fd2d43ced5"
 DECODING = {"do_sample": False, "max_new_tokens": 150, "repetition_penalty": 1.0}
 
 
-def load():
+def load(adapter: "str | None" = None):
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     # transformers supports this architecture itself, so none of the repository's code is run
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=REVISION, trust_remote_code=False)
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID, revision=REVISION, trust_remote_code=False, dtype="auto")
+    if adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, adapter)
     return model.to(device).eval(), tokenizer
 
 

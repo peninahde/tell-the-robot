@@ -14,6 +14,7 @@ from tell_the_robot.logging_setup import setup_logging
 from tell_the_robot.prompts import VARIANTS, build_messages
 from tell_the_robot.reply import program_line
 from tell_the_robot.summary import Answer, summarize
+from tell_the_robot.train import tiny_subset
 
 logger = logging.getLogger("tell_the_robot.evaluate")
 
@@ -22,12 +23,16 @@ def main(argv: "list[str] | None" = None) -> int:
     parser = argparse.ArgumentParser(description="Score a model on one split.")
     parser.add_argument("--prompt", choices=VARIANTS, required=True)
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
+    parser.add_argument("--adapter", help="folder of a trained adapter; omit for the original model")
+    parser.add_argument("--tiny", action="store_true", help="only the tiny training examples")
     args = parser.parse_args(argv)
     setup_logging()
 
     train = json.loads(Path("data/train.json").read_text(encoding="utf-8"))
     rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
-    model, tokenizer = base.load()
+    if args.tiny:
+        rows = tiny_subset(train)
+    model, tokenizer = base.load(args.adapter)
     answers, replies = [], []
     for number, row in enumerate(rows, 1):
         reply, seconds = base.generate(model, tokenizer,
@@ -38,14 +43,16 @@ def main(argv: "list[str] | None" = None) -> int:
                     row["instruction"], reply[:200])
 
     summary = summarize(answers)
-    report = {"model": base.MODEL_ID, "revision": base.REVISION, "adapter": None,
+    report = {"model": base.MODEL_ID, "revision": base.REVISION, "adapter": args.adapter,
               "prompt": args.prompt, "system_prompt": build_messages(args.prompt, "", train)[:-1],
               "decoding": base.DECODING, "split": args.split,
               "count": summary.count, "correct": summary.correct, "score": summary.score,
               "average_seconds": summary.average_seconds,
               "answers": [asdict(a) | {"reply": r, "correct": a not in summary.failed}
                           for a, r in zip(answers, replies)]}
-    path = Path("results") / f"original_{args.prompt}_{args.split}_first_line.json"
+    who = "adapted" if args.adapter else "original"
+    split = "tiny" if args.tiny else args.split
+    path = Path("results") / f"{who}_{args.prompt}_{split}_first_line.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     logger.info("%s on %s: %d of %d correct, %.1fs per input; saved %s", args.prompt, args.split,
