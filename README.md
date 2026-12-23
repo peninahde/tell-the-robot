@@ -67,6 +67,18 @@ uv sync
 cp .env.example .env
 ```
 
+## Generating the data
+
+The three splits are written by `deepseek/deepseek-v4.1-flash-1214` through OpenRouter:
+240 training, 36 validation and 48 test examples over six categories.
+
+```bash
+uv run python -m tell_the_robot.generate --dry-run
+uv run python -m tell_the_robot.generate
+```
+
+The dry run shows the model, prompt and limits without calling anything.
+
 ## Tests
 
 The tests run offline and need no API key.
