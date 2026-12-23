@@ -12,6 +12,7 @@ from pathlib import Path
 from tell_the_robot import model as base
 from tell_the_robot.logging_setup import setup_logging
 from tell_the_robot.prompts import VARIANTS, build_messages
+from tell_the_robot.reply import program_line
 from tell_the_robot.summary import Answer, summarize
 
 logger = logging.getLogger("tell_the_robot.evaluate")
@@ -27,11 +28,12 @@ def main(argv: "list[str] | None" = None) -> int:
     train = json.loads(Path("data/train.json").read_text(encoding="utf-8"))
     rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
     model, tokenizer = base.load()
-    answers = []
+    answers, replies = [], []
     for number, row in enumerate(rows, 1):
         reply, seconds = base.generate(model, tokenizer,
                                        build_messages(args.prompt, row["instruction"], train))
-        answers.append(Answer(row["instruction"], row["program"], reply, seconds))
+        replies.append(reply)
+        answers.append(Answer(row["instruction"], row["program"], program_line(reply), seconds))
         logger.info("%d/%d %.1fs input=%r output=%r", number, len(rows), seconds,
                     row["instruction"], reply[:200])
 
@@ -41,8 +43,9 @@ def main(argv: "list[str] | None" = None) -> int:
               "decoding": base.DECODING, "split": args.split,
               "count": summary.count, "correct": summary.correct, "score": summary.score,
               "average_seconds": summary.average_seconds,
-              "answers": [asdict(a) | {"correct": a not in summary.failed} for a in answers]}
-    path = Path("results") / f"original_{args.prompt}_{args.split}.json"
+              "answers": [asdict(a) | {"reply": r, "correct": a not in summary.failed}
+                          for a, r in zip(answers, replies)]}
+    path = Path("results") / f"original_{args.prompt}_{args.split}_first_line.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     logger.info("%s on %s: %d of %d correct, %.1fs per input; saved %s", args.prompt, args.split,

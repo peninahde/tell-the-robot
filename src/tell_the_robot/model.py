@@ -3,11 +3,14 @@
 import time
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteriaList
+
+from tell_the_robot.reply import is_complete
 
 MODEL_ID = "LiquidAI/LFM3-1.7B"
 REVISION = "f72dfe953f534820b0cbbbff63b003fd2d43ced5"
-DECODING = {"do_sample": False, "max_new_tokens": 150}
+# The model ships with a repetition penalty of 1.1, which works against programs like MOVE MOVE.
+DECODING = {"do_sample": False, "max_new_tokens": 150, "repetition_penalty": 1.0}
 
 
 def load():
@@ -25,7 +28,13 @@ def generate(model, tokenizer, messages: list[dict]) -> tuple[str, float]:
         messages, add_generation_prompt=True, enable_thinking=False,
         return_tensors="pt", return_dict=True).to(model.device)
     start = time.perf_counter()
-    output = model.generate(**inputs, **DECODING)
+    start_of_reply = inputs["input_ids"].shape[1]
+
+    def line_finished(input_ids, scores, **kwargs):
+        return is_complete(tokenizer.decode(input_ids[0][start_of_reply:], skip_special_tokens=True))
+
+    output = model.generate(**inputs, **DECODING,
+                            stopping_criteria=StoppingCriteriaList([line_finished]))
     seconds = time.perf_counter() - start
-    reply = tokenizer.decode(output[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+    reply = tokenizer.decode(output[0][start_of_reply:], skip_special_tokens=True)
     return reply, seconds
