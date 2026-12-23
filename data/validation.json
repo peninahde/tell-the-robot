@@ -1,0 +1,218 @@
+[
+  {
+    "instruction": "Reverse one square, turn right, reverse one square, turn right, and reverse one square.",
+    "program": "BACK RIGHT BACK RIGHT BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "Turn right, go backward three times, turn left, then go forward once.",
+    "program": "RIGHT BACK BACK BACK LEFT MOVE",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "Go forward, then back up, then forward again.",
+    "program": "MOVE BACK MOVE",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "Walk forward, turn, and walk forward again.",
+    "program": "MOVE RIGHT MOVE",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "Step backward twice.",
+    "program": "BACK BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "Turn right, go forward, go forward, turn left, and go back.",
+    "program": "RIGHT MOVE MOVE LEFT BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "Make 5 quick spins on the spot in the same direction, turning right each time, then move forward 2 squares.",
+    "program": "REPEAT 5 { RIGHT } REPEAT 2 { MOVE }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "Make a square with sides of six. Walk six squares, turn right, and repeat that four times, then walk one more square forward.",
+    "program": "REPEAT 4 { REPEAT 6 { MOVE } RIGHT } MOVE",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "Make me a set of stairs going up to the right, 5 steps high. Each step should be one square forward and one square to the side.",
+    "program": "REPEAT 5 { MOVE RIGHT MOVE LEFT }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "Take one step back, then make a square with sides of six.",
+    "program": "BACK REPEAT 4 { REPEAT 6 { MOVE } RIGHT }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "Start with a right turn, then trace a rectangle four by seven. Repeat four forward, right, seven forward, right, twice, and finish facing forward by turning right twice more.",
+    "program": "RIGHT REPEAT 2 { REPEAT 4 { MOVE } RIGHT REPEAT 7 { MOVE } RIGHT } RIGHT RIGHT",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "Do a nested pattern: repeat 3 groups, each group is move forward 3 times then turn right, and back up 1 at the very end of each group.",
+    "program": "REPEAT 3 { REPEAT 3 { MOVE } RIGHT BACK }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "Turn right, move forward, then back up until the left is clear, then turn left and move forward.",
+    "program": "RIGHT MOVE UNTIL NOT WALL_LEFT { BACK } LEFT MOVE",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "Turn left twice, then move forward until the left side is open, then turn right.",
+    "program": "LEFT LEFT UNTIL NOT WALL_LEFT { MOVE } RIGHT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "Go forward until there's no wall on your left, then turn left, then go forward twice.",
+    "program": "UNTIL NOT WALL_LEFT { MOVE } LEFT MOVE MOVE",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "Back up until the front is clear, turn right, and then go forward three squares.",
+    "program": "UNTIL NOT WALL_AHEAD { BACK } RIGHT MOVE MOVE MOVE",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "Turn left, move forward, back up until the left is clear, then turn left and back up.",
+    "program": "LEFT MOVE UNTIL NOT WALL_LEFT { BACK } LEFT BACK",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "Head forward until there is a gap on the right. Once that gap appears, turn right.",
+    "program": "UNTIL NOT WALL_RIGHT { MOVE } RIGHT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "If you see a wall ahead, step back and then turn right. If you don't see a wall ahead, step forward twice and turn left.",
+    "program": "IF WALL_AHEAD { BACK RIGHT } ELSE { REPEAT 2 { MOVE } LEFT }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "If a wall is on your left, turn right and step forward. If the left is open, turn left and step forward.",
+    "program": "IF WALL_LEFT { RIGHT MOVE } ELSE { LEFT MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "If your left side is clear, turn left and go forward. If a wall is on your left, turn right and go forward.",
+    "program": "IF NOT WALL_LEFT { LEFT MOVE } ELSE { RIGHT MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "If there's a wall on your left, turn right and move forward twice. If not, just move forward once.",
+    "program": "IF WALL_LEFT { RIGHT MOVE MOVE } ELSE { MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "Look to your left. When it's blocked, back up one square. When it's clear, go forward one square.",
+    "program": "IF WALL_LEFT { BACK } ELSE { MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "If there's nothing blocking your left, go forward. If there is a wall on the left, back up.",
+    "program": "IF NOT WALL_LEFT { MOVE } ELSE { BACK }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "Twice over: drive until a wall is ahead, and before each step, if a wall is on your left, back up one square and turn right.",
+    "program": "REPEAT 2 { UNTIL WALL_AHEAD { IF WALL_LEFT { BACK RIGHT } MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "First, back up until you can move forward again. Then, if there's a wall on your right, go forward three times and turn left. If not, go forward three times and turn right.",
+    "program": "UNTIL NOT WALL_AHEAD { BACK } IF WALL_RIGHT { REPEAT 3 { MOVE } LEFT } ELSE { REPEAT 3 { MOVE } RIGHT }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "Walk ahead 9 times, checking right each time. If there's no wall on the right, turn right before stepping.",
+    "program": "REPEAT 9 { IF NOT WALL_RIGHT { RIGHT } MOVE }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "Please do a two-step routine six times. First move forward until you reach a wall, then turn right, then move forward until you reach a wall again, and finally turn right.",
+    "program": "REPEAT 6 { UNTIL WALL_AHEAD { MOVE } RIGHT UNTIL WALL_AHEAD { MOVE } RIGHT }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "Do this three times: drive forward until a wall is directly in front of you, then turn right.",
+    "program": "REPEAT 3 { UNTIL WALL_AHEAD { MOVE } RIGHT }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "Three times over, drive until a wall is ahead, then check the right side: if it's clear, turn right, and if it's blocked, turn left.",
+    "program": "REPEAT 3 { UNTIL WALL_AHEAD { MOVE } IF NOT WALL_RIGHT { RIGHT } ELSE { LEFT } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "Roll forward instead of walking square by square.",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "roll forward"
+  },
+  {
+    "instruction": "Walk backwards while turning left at the same time.",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "move and turn simultaneously"
+  },
+  {
+    "instruction": "Skip forward over the next square entirely.",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "skip a square"
+  },
+  {
+    "instruction": "Move forward and backward at the same time.",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "move in opposite directions"
+  },
+  {
+    "instruction": "Back up a short way when the air starts to smell strange.",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "back up a short way"
+  },
+  {
+    "instruction": "Lift the lid off the container and set it aside.",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "lift an object"
+  }
+]
