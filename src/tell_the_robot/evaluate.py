@@ -51,7 +51,7 @@ def main(argv: "list[str] | None" = None) -> int:
               "average_seconds": summary.average_seconds,
               "answers": [asdict(a) | {"reply": r, "correct": a not in summary.failed}
                           for a, r in zip(answers, replies)]}
-    who = "adapted" if args.adapter else "original"
+    who = f"adapted_{Path(args.adapter).name}" if args.adapter else "original"
     path = Path("results") / f"{who}_{args.prompt}_{split}_first_line.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

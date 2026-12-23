@@ -15,3 +15,7 @@ models/
 logs/
 *.log
 .DS_Store
+
+# Only the adapter chosen on validation is committed
+adapters/robot/epoch_1/
+adapters/robot/epoch_3/
