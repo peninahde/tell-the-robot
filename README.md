@@ -59,26 +59,143 @@ The predicted and expected programs are both run on the same set of test grids. 
 correct only if the robot visits the same squares in the same order and ends facing the same
 way on every grid. When the expected answer is `IMPOSSIBLE`, the model must answer `IMPOSSIBLE`.
 
-## Setup
+## Setup and use
 
-Requires [uv](https://docs.astral.sh/uv/).
+Requires [uv](https://docs.astral.sh/uv/). The first run downloads the base model. No API key
+is needed to run the tool.
 
 ```bash
 uv sync
-cp .env.example .env
+uv run tell-the-robot                    # asks which model to use
+uv run tell-the-robot --mode original
+uv run tell-the-robot --mode adapted     # loads adapters/robot/epoch_2
+uv run tell-the-robot --help
 ```
 
-## Generating the data
+At startup it shows the base model, the mode and, in adapted mode, the adapter. For each
+instruction it prints the program and the time taken, says in plain English what the program
+does, and shows the robot walking it on a fixed demonstration map. The map is seen from above,
+but directions are the robot's own. Log lines go to `logs/tell_the_robot.log`; add
+`--show-logs` to see them on screen.
 
-The three splits are written by `meta/muse-glimmer-1.5` through OpenRouter:
-240 training, 36 validation and 48 test examples over six categories.
+## The data
+
+`meta/muse-glimmer-1.5` (through OpenRouter) wrote 240 training, 36 validation and 48 test
+examples over six categories: simple, repeat, until, if, combined and impossible. The model,
+prompt and settings are saved in `data/generation.json`.
+
+Examples with the same behaviour, or the same impossible request, stay in one split. Every
+program was run through our parser and simulator, and a second model
+(`mistralai/mistral-5-flash`) wrote its own answer for each instruction. Disagreements were
+checked by hand before any model was scored, and the changes are in `data/corrections.md`.
 
 ```bash
-uv run python -m tell_the_robot.generate --dry-run
-uv run python -m tell_the_robot.generate
+uv run python -m tell_the_robot.generate --dry-run   # show the prompt and limits, call nothing
 ```
 
-The dry run shows the model, prompt and limits without calling anything.
+Generating again needs a course OpenRouter key in `.env` (copy `.env.example`), and the script
+will not overwrite existing data.
+
+## The original model
+
+The prompt was chosen on the validation set, out of 36:
+
+| Prompt | Correct |
+|---|---|
+| The language rules | 3 |
+| Rules plus written examples | 8 |
+| Rules plus examples as earlier chat turns (chosen) | 11 |
+
+Both models use this prompt, greedy decoding, at most 150 new tokens, no repetition penalty
+and `bfloat16`.
+
+## Training
+
+LoRA with PEFT: rank 8, alpha 16, dropout 0.05 on the linear layers, learning rate 2e-4,
+batch size 1 with gradients added up over 4 examples, 3 epochs, seed 1932. It took 63 minutes
+on an Apple M3 with 16 GB. A tiny run on a few examples was done first to check the setup.
+The full record, including the loss, is in `adapters/robot/training_record.json`.
+
+| Epoch | Validation loss | Validation correct (of 36) |
+|---|---|---|
+| 1 | 0.111 | 22 |
+| 2 (chosen) | 0.063 | 30 |
+| 3 | 0.099 | 29 |
+
+```bash
+uv run python -m tell_the_robot.train --out adapters/new_run
+```
+
+## Results on the test set
+
+Run once, after the adapter was chosen.
+
+| | Original | Adapted |
+|---|---|---|
+| Correct (of 48) | 13 (27%) | 37 (77%) |
+| Average time per example | 2.42 s | 1.81 s |
+
+| Category (of 8) | Original | Adapted |
+|---|---|---|
+| simple | 0 | 4 |
+| repeat | 0 | 4 |
+| until | 0 | 8 |
+| if | 4 | 8 |
+| combined | 1 | 5 |
+| impossible | 8 | 8 |
+
+No example the original got right became wrong. Of the 11 failures, 4 involve "turn around"
+(only 4 of the 240 training instructions mention turning around), 4 get a shape wrong and 3 are
+long nested instructions.
+
+```bash
+uv run python -m tell_the_robot.compare --show   # show the saved results
+uv run python -m tell_the_robot.compare          # run both models again
+```
+
+## Version 2: casual wording (in progress)
+
+### What happened
+
+Trying the finished tool by hand showed a weakness the test set did not. Short, casual requests
+such as `up 2`, `right` or `move left until you hit the wall` were answered `IMPOSSIBLE`, while
+full sentences worked. The likely cause is our data: the instructions to the data generator
+stressed precise, unambiguous sentences, so training and test examples share that tidy style.
+
+### What casual words will mean
+
+| Wording | Meaning |
+|---|---|
+| `go 2`, `forward 2`, `up 2` | Move forward two squares |
+| `go right`, `move right` | Turn right, then move forward |
+| `right` | Turn right |
+| `down` | `IMPOSSIBLE` |
+
+### Done so far
+
+- Wrote a new casual test set (30) and validation set (24) in `data/v2/`, before any new
+  training data. Phrases we had already seen fail are banned from them.
+- Reviewed all 54 by hand. Five labels were wrong (for example, a rectangle that turned twice
+  at each corner), and the second model had flagged all five. The changes are in
+  `data/v2/corrections.md`.
+- Found that the automatic overlap check is too weak for `IMPOSSIBLE` items: it compares request
+  names exactly, so `hop` in the casual test counts as different from version 1's
+  `hop two squares`. These items will be replaced before the sets are locked.
+
+No model has been run on the casual sets and nothing has been retrained. The results above are
+for version 1, which is what the tool loads.
+
+## Limitations
+
+- Instructions phrased unlike the training data are often refused or misread.
+- "Turn around", shapes and long nested instructions are the weakest areas on the test set.
+- The test sentences were written by the same model that wrote the training ones, so the score
+  says how well the model handles that style, not how people in general would phrase things.
+
+## Licence
+
+This project is based on LFM3-1.7B by Liquid AI, under the
+[LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM3-1.7B).
 
 ## Tests
 
