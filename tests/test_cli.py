@@ -76,3 +76,23 @@ def test_each_answer_is_explained_in_words_and_drawn_or_said_to_be_unreadable(mo
     assert code == 0
     assert "Move forward one square, then turn right." in screen and "▶" in screen
     assert "not a valid robot program" in screen
+
+
+def test_the_robot_keeps_its_place_and_direction_until_reset(monkeypatch):
+    drawn_from = []
+    real = cli.show_robot
+
+    def watched(console, program, grid):
+        drawn_from.append((grid.start, grid.facing))
+        return real(console, program, grid)
+
+    monkeypatch.setattr(cli, "show_robot", watched)
+
+    def answers(mode, adapter):
+        return lambda instruction: ({"turn": "RIGHT", "walk": "MOVE"}[instruction], 0.5)
+
+    code, screen = run(monkeypatch, ["turn", "walk", "walk", "reset", "walk", "exit"],
+                       ["--mode", "adapted"], answers)
+
+    assert code == 0
+    assert drawn_from == [((2, 6), "N"), ((2, 6), "E"), ((3, 6), "E"), ((2, 6), "N")]

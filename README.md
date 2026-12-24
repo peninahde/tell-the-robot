@@ -74,7 +74,8 @@ uv run tell-the-robot --help
 
 At startup it shows the base model, the mode and, in adapted mode, the adapter. For each
 instruction it prints the program and the time taken, says in plain English what the program
-does, and shows the robot walking it on a fixed demonstration map. The map is seen from above,
+does, and shows the robot walking it on a demonstration map. The robot stays where the last instruction
+left it, facing the same way; `reset` puts it back at the start. The map is seen from above,
 but directions are the robot's own. The tool uses version 2 (see below) and gives both modes the
 same casual prompt. Log lines go to `logs/tell_the_robot.log`; add
 `--show-logs` to see them on screen.

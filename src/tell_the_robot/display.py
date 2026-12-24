@@ -1,6 +1,7 @@
 """How things look on screen: the opening logo and the comparison tables."""
 
 import time
+from dataclasses import replace
 
 from rich import box
 from rich.console import Console, Group
@@ -60,17 +61,20 @@ def draw_grid(grid: Grid, states: tuple) -> Panel:
     return Panel(picture, expand=False, box=box.ROUNDED, padding=(0, 1))
 
 
-def show_robot(console: Console, program_text: str, grid: Grid = DEMO_GRID) -> None:
-    """The program in plain English, then the robot walking it (still picture if not a terminal)."""
+def show_robot(console: Console, program_text: str, grid: Grid = DEMO_GRID) -> Grid:
+    """The program in plain English, then the robot walking it (still picture if not a terminal).
+
+    Returns the grid with the robot where it ended up, facing the way it ended up.
+    """
     try:
         program = parse_program(program_text)
     except ProgramError as error:
         console.print(f"[yellow]That is not a valid robot program ({escape(str(error))}), "
                       "so there is nothing to draw.[/]")
-        return
+        return grid
     console.print(f"[bold]In words:[/] {escape(describe(program))}")
     if program == IMPOSSIBLE:
-        return
+        return grid
     result = run_program(program, grid)
     legend = Text("○ start   ▲ robot, pointing the way it faces   ██ blocked\nWalking into a block or the edge does nothing.", style="dim")
     if console.is_terminal:
@@ -84,6 +88,8 @@ def show_robot(console: Console, program_text: str, grid: Grid = DEMO_GRID) -> N
         console.print(Group(draw_grid(grid, result.states), legend))
     if not result.finished:
         console.print(f"[yellow]Stopped after {STEP_LIMIT} steps: this program never ends.[/]")
+    square, facing = result.states[-1]
+    return replace(grid, start=square, facing=facing)
 
 
 def show_comparison(console: Console, report: dict, categories: list[str]) -> None:

@@ -17,7 +17,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from tell_the_robot import model as base
-from tell_the_robot.display import show_logo, show_robot
+from tell_the_robot.display import DEMO_GRID, show_logo, show_robot
 from tell_the_robot.logging_setup import setup_logging
 from tell_the_robot.prompts import build_messages
 from tell_the_robot.reply import program_line
@@ -30,6 +30,7 @@ PROMPT = "casual_chat_examples"              # the prompt it was trained with, f
 LOG_FILE = ROOT / "logs/tell_the_robot.log"
 MODES = ("original", "adapted")
 EXIT_WORDS = ("exit", "quit")
+RESET_WORD = "reset"
 EXAMPLES = ("turn right",
             "go forward 3 steps",
             "back up 2 squares",
@@ -96,7 +97,8 @@ def show_error(console: Console, title: str, error: Exception) -> None:
 
 def answer_loop(console: Console, ask) -> None:
     console.print("\nType an instruction for the robot, or [bold]exit[/] to leave.")
-    console.print("[dim]Every instruction starts the robot on the same spot of the same map.[/]")
+    console.print("[dim]The robot stays where the last instruction left it. "
+                  "Type reset to put it back at the start.[/]")
     console.print("\nYou watch the map from above, but directions are [bold]the robot's own[/], "
                   "as if you were standing where it is:")
     console.print("[bold]forward[/] is wherever its arrow points, and [bold]left[/] and "
@@ -104,12 +106,18 @@ def answer_loop(console: Console, ask) -> None:
     console.print("\nTry:")
     for example in EXAMPLES:
         console.print(f"  [cyan]•[/] {example}")
+    grid = DEMO_GRID
     while True:
         console.print()
         instruction = console.input("[bold cyan]you   > [/]").strip()
         if instruction.lower() in EXIT_WORDS:
             return
         if not instruction:
+            continue
+        if instruction.lower() == RESET_WORD:
+            grid = DEMO_GRID
+            logger.info("robot reset")
+            console.print("[cyan]The robot is back at the start, facing up.[/]")
             continue
         logger.info("instruction: %s", instruction)
         try:
@@ -125,7 +133,7 @@ def answer_loop(console: Console, ask) -> None:
         console.print(f"[dim]        {seconds:.2f} seconds[/]")
         if program:
             console.print()
-            show_robot(console, program)
+            grid = show_robot(console, program, grid)
 
 
 def main(argv: "list[str] | None" = None, console: "Console | None" = None) -> int:
