@@ -1,0 +1,49 @@
+{
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+  "prompt": "casual_chat_examples",
+  "settings": {
+    "learning_rate": 0.0002,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": "all-linear",
+    "batch_size": 1,
+    "seed": 1932,
+    "epochs": 3,
+    "accumulate": 4
+  },
+  "tokenizer": {
+    "eos_token": "<|im_end|>",
+    "pad_token": "<|pad|>",
+    "enable_thinking": false
+  },
+  "examples": 300,
+  "extra": "data/v2",
+  "validation_examples": 60,
+  "trainable_weights": 8234368,
+  "hardware": "arm64, Darwin 27.2.0, mps, torch 2.16.0",
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_loss": 0.18236896185861648,
+      "validation_loss": 0.12829647437247332,
+      "seconds_so_far": 2108.059589041979,
+      "gpu_memory_gb_between_steps": 6.756712448
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.054277049067895856,
+      "validation_loss": 0.11759569464484229,
+      "seconds_so_far": 4345.212599584018,
+      "gpu_memory_gb_between_steps": 6.756712448
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.020168822884485658,
+      "validation_loss": 0.12500977183747938,
+      "seconds_so_far": 6425.632862000028,
+      "gpu_memory_gb_between_steps": 6.756712448
+    }
+  ]
+}

@@ -157,7 +157,7 @@ uv run python -m tell_the_robot.compare --show   # show the saved results
 uv run python -m tell_the_robot.compare          # run both models again
 ```
 
-## Version 2: casual wording (in progress)
+## Version 2: casual wording (test comparison still to run)
 
 ### What happened
 
@@ -185,8 +185,23 @@ stressed precise, unambiguous sentences, so training and test examples share tha
 - Replaced five `IMPOSSIBLE` items that paraphrased version 1 requests, which the exact-name
   check had missed. Both casual sets are now locked.
 
-No model has been run on the casual sets and nothing has been retrained. The results above are
-for version 1, which is what the tool loads.
+- Added 60 casual examples in `data/v2/train.json` (300 training examples in total). No
+  training behaviour appears in any validation or test set.
+- Retrained with the same settings as version 1, on a prompt that states the casual meanings.
+  Training took 1 hour 47 minutes.
+
+### Choosing the epoch (validation only)
+
+| Model, casual prompt | Original validation (36) | Casual validation (24) | Total (60) |
+|---|---|---|---|
+| Version 1 adapter | 31 | 9 | 40 |
+| Version 2, epoch 1 | 27 | 12 | 39 |
+| **Version 2, epoch 2** | **32** | **15** | **47** |
+| Version 2, epoch 3 | 32 | 14 | 46 |
+
+Epoch 2 was chosen. It also had the lowest validation loss. The untrained model scores 5 of 24
+on the casual validation set. Neither test set has been run with version 2, so the results above
+are still for version 1, which is what the tool loads.
 
 ## Limitations
 
