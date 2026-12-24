@@ -29,6 +29,7 @@ class RunResult:
     path: tuple  # every square the robot was on, in order, starting with the start square
     facing: str
     finished: bool  # False when the step limit stopped the program
+    states: tuple = ()  # (square, facing) at the start and after each move or turn, for drawing
 
 
 def run_program(program: tuple, grid: Grid) -> RunResult:
@@ -39,7 +40,7 @@ def run_program(program: tuple, grid: Grid) -> RunResult:
         finished = True
     except _StepLimitReached:
         finished = False
-    return RunResult(tuple(robot.path), robot.facing, finished)
+    return RunResult(tuple(robot.path), robot.facing, finished, tuple(robot.states))
 
 
 class _StepLimitReached(Exception):
@@ -52,6 +53,7 @@ class _Robot:
         self._steps = 0
         self.facing = grid.facing
         self.path = [grid.start]
+        self.states = [(grid.start, grid.facing)]
 
     def run(self, commands: tuple) -> None:
         for command in commands:
@@ -68,9 +70,11 @@ class _Robot:
             case "LEFT":
                 self._count_step()
                 self.facing = self._direction(_LEFT)
+                self._record()
             case "RIGHT":
                 self._count_step()
                 self.facing = self._direction(_RIGHT)
+                self._record()
             case Repeat(times, body):
                 for _ in range(times):
                     self._count_step()
@@ -81,6 +85,9 @@ class _Robot:
                     self.run(body)
             case If(condition, body, otherwise):
                 self.run(body if self._is_true(condition) else otherwise)
+
+    def _record(self) -> None:
+        self.states.append((self.path[-1], self.facing))
 
     def _count_step(self) -> None:
         if self._steps >= STEP_LIMIT:
@@ -104,6 +111,7 @@ class _Robot:
         square = self._neighbour(side)
         if not self._is_wall(square):
             self.path.append(square)
+            self._record()
 
     def _is_true(self, condition) -> bool:
         if isinstance(condition, Not):
