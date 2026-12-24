@@ -136,12 +136,24 @@ def answer_loop(console: Console, ask) -> None:
             grid = show_robot(console, program, grid)
 
 
+LAUNCH_HELP = """\
+commands:
+  uv sync                                  install the dependencies
+  uv run tell-the-robot                    start, and choose a mode
+  uv run tell-the-robot --mode original    the base model
+  uv run tell-the-robot --mode adapted     the base model with the trained adapter
+  uv run pytest                            run the tests (offline, no key needed)
+
+The first run downloads the base model. The trained adapter is in
+adapters/robot_v2/epoch_2 and loads by itself in adapted mode."""
+
+
 def main(argv: "list[str] | None" = None, console: "Console | None" = None) -> int:
     parser = argparse.ArgumentParser(
         prog="tell-the-robot",
         description="Turn plain English instructions into programs for a robot on a grid.",
-        epilog="The first run downloads the base model. The trained adapter is in "
-               "adapters/robot_v2/epoch_2 and loads by itself in adapted mode.")
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=LAUNCH_HELP)
     parser.add_argument("--mode", choices=MODES, help="which model to use (asked if left out)")
     parser.add_argument("--adapter", type=Path, default=ADAPTER, help="adapter folder for adapted mode")
     parser.add_argument("--show-logs", action="store_true", help="also print the log lines on screen")
