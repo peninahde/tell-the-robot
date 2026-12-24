@@ -18,14 +18,14 @@
     "request": ""
   },
   {
-    "instruction": "fwd fwd back",
-    "program": "MOVE MOVE BACK",
+    "instruction": "left",
+    "program": "LEFT",
     "category": "simple",
     "request": ""
   },
   {
-    "instruction": "fwd 2, right, fwd 2",
-    "program": "MOVE MOVE RIGHT MOVE MOVE",
+    "instruction": "up 4",
+    "program": "MOVE MOVE MOVE MOVE",
     "category": "simple",
     "request": ""
   },
@@ -54,8 +54,8 @@
     "request": ""
   },
   {
-    "instruction": "back 3 then left",
-    "program": "BACK BACK BACK LEFT",
+    "instruction": "go right",
+    "program": "RIGHT MOVE",
     "category": "simple",
     "request": ""
   },
@@ -138,8 +138,8 @@
     "request": ""
   },
   {
-    "instruction": "left 1, go until wall ahead, right 1",
-    "program": "LEFT MOVE UNTIL WALL_AHEAD { MOVE } RIGHT MOVE",
+    "instruction": "left, go until wall ahead, right, fwd 1",
+    "program": "LEFT UNTIL WALL_AHEAD { MOVE } RIGHT MOVE",
     "category": "until",
     "request": ""
   },
@@ -222,7 +222,7 @@
     "request": ""
   },
   {
-    "instruction": "if wall ahead right 2 else left 2",
+    "instruction": "if wall ahead go right 2 else go left 2",
     "program": "IF WALL_AHEAD { RIGHT MOVE MOVE } ELSE { LEFT MOVE MOVE }",
     "category": "if",
     "request": ""
@@ -246,7 +246,7 @@
     "request": ""
   },
   {
-    "instruction": "repeat 5: if wall right turn right, move fwd 2",
+    "instruction": "repeat 5: if wall right turn right. always move fwd 2",
     "program": "REPEAT 5 { IF WALL_RIGHT { RIGHT } MOVE MOVE }",
     "category": "combined",
     "request": ""
@@ -264,7 +264,7 @@
     "request": ""
   },
   {
-    "instruction": "go up 2, repeat 5 times: if wall ahead turn right, move fwd 1",
+    "instruction": "go up 2, repeat 5 times: if wall ahead turn right. always move fwd 1",
     "program": "MOVE MOVE REPEAT 5 { IF WALL_AHEAD { RIGHT } MOVE }",
     "category": "combined",
     "request": ""
@@ -276,7 +276,7 @@
     "request": ""
   },
   {
-    "instruction": "go right 2, repeat 4: if wall left turn left, move fwd 1",
+    "instruction": "go right 2, repeat 4: if wall left turn left. always move fwd 1",
     "program": "RIGHT MOVE MOVE REPEAT 4 { IF WALL_LEFT { LEFT } MOVE }",
     "category": "combined",
     "request": ""
@@ -288,7 +288,7 @@
     "request": ""
   },
   {
-    "instruction": "fwd 4, repeat 4: if not wall right turn right, move fwd 1",
+    "instruction": "fwd 4, repeat 4: if not wall right turn right. always move fwd 1",
     "program": "MOVE MOVE MOVE MOVE REPEAT 4 { IF NOT WALL_RIGHT { RIGHT } MOVE }",
     "category": "combined",
     "request": ""
@@ -336,16 +336,16 @@
     "request": "slide"
   },
   {
-    "instruction": "swim across",
+    "instruction": "blink your lights",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "swim"
+    "request": "blink lights"
   },
   {
-    "instruction": "spin around 360",
+    "instruction": "wave at me",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "spin 360"
+    "request": "wave"
   },
   {
     "instruction": "leap over the gap",

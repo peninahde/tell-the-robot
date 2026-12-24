@@ -21,3 +21,19 @@ The overlap check compares request names exactly and missed these. Changed befor
 - data/v2/test.json `skip ahead 3` (skip) -> `take a pic` (take a picture)
 - data/v2/validation.json `zigzag forward 5` (zigzag) -> `send me an email` (send an email)
 - data/v2/validation.json `crawl under the table` (crawl) -> `tell me a joke` (tell a joke)
+
+## Casual training examples (2026-12-24)
+
+Changed after hand review, before training.
+
+- train 24 `left 1, go until wall ahead, right 1` (`LEFT MOVE UNTIL WALL_AHEAD { MOVE } RIGHT MOVE`) -> instruction `left, go until wall ahead, right, fwd 1`, program `LEFT UNTIL WALL_AHEAD { MOVE } RIGHT MOVE`
+- train 38 `if wall ahead right 2 else left 2` (`IF WALL_AHEAD { RIGHT MOVE MOVE } ELSE { LEFT MOVE MOVE }`) -> instruction `if wall ahead go right 2 else go left 2`
+- train 57 `swim across` (`IMPOSSIBLE`) -> instruction `blink your lights`, request `blink lights`
+- train 58 `spin around 360` (`IMPOSSIBLE`) -> instruction `wave at me`, request `wave`
+- train 42 `repeat 5: if wall right turn right, move fwd 2` (`REPEAT 5 { IF WALL_RIGHT { RIGHT } MOVE MOVE }`) -> instruction `repeat 5: if wall right turn right. always move fwd 2`
+- train 45 `go up 2, repeat 5 times: if wall ahead turn right, move fwd 1` (`MOVE MOVE REPEAT 5 { IF WALL_AHEAD { RIGHT } MOVE }`) -> instruction `go up 2, repeat 5 times: if wall ahead turn right. always move fwd 1`
+- train 47 `go right 2, repeat 4: if wall left turn left, move fwd 1` (`RIGHT MOVE MOVE REPEAT 4 { IF WALL_LEFT { LEFT } MOVE }`) -> instruction `go right 2, repeat 4: if wall left turn left. always move fwd 1`
+- train 49 `fwd 4, repeat 4: if not wall right turn right, move fwd 1` (`MOVE MOVE MOVE MOVE REPEAT 4 { IF NOT WALL_RIGHT { RIGHT } MOVE }`) -> instruction `fwd 4, repeat 4: if not wall right turn right. always move fwd 1`
+- train 4 `fwd fwd back` (`MOVE MOVE BACK`) -> instruction `left`, program `LEFT`
+- train 5 `fwd 2, right, fwd 2` (`MOVE MOVE RIGHT MOVE MOVE`) -> instruction `up 4`, program `MOVE MOVE MOVE MOVE`
+- train 10 `back 3 then left` (`BACK BACK BACK LEFT`) -> instruction `go right`, program `RIGHT MOVE`
