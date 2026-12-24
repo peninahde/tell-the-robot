@@ -1,0 +1,146 @@
+[
+  {
+    "instruction": "right, back 4",
+    "program": "RIGHT BACK BACK BACK BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "back up 3",
+    "program": "BACK BACK BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "left then back 2",
+    "program": "LEFT BACK BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "back 1, left, back 3, right",
+    "program": "BACK LEFT BACK BACK BACK RIGHT",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "do a 5 square, then back up",
+    "program": "REPEAT 4 { REPEAT 5 { MOVE } RIGHT } BACK",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "fwd 2, then a rectangle 3 by 4, then back 3",
+    "program": "MOVE MOVE REPEAT 2 { REPEAT 3 { MOVE } RIGHT RIGHT REPEAT 4 { MOVE } RIGHT RIGHT } BACK BACK BACK",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "make a U shape 3 wide 3 deep",
+    "program": "REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "draw a 3 square twice with a fwd 1 between",
+    "program": "REPEAT 4 { MOVE MOVE MOVE RIGHT } MOVE REPEAT 4 { MOVE MOVE MOVE RIGHT }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "go left until wall ahead, then go right 2",
+    "program": "LEFT UNTIL WALL_AHEAD { MOVE } RIGHT MOVE MOVE",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "fwd until wall ahead, then turn around, then fwd until wall ahead",
+    "program": "UNTIL WALL_AHEAD { MOVE } LEFT LEFT UNTIL WALL_AHEAD { MOVE }",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "go right 2, fwd until wall ahead, then turn right",
+    "program": "RIGHT MOVE MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "go right until wall ahead, then go back 2, then turn left",
+    "program": "RIGHT UNTIL WALL_AHEAD { MOVE } BACK BACK LEFT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead go left 2 else go right 1",
+    "program": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead back up 2 else fwd 2",
+    "program": "IF WALL_AHEAD { BACK BACK } ELSE { MOVE MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead go right else go left",
+    "program": "IF WALL_AHEAD { RIGHT MOVE } ELSE { LEFT MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if no wall ahead move 2 else go right 2",
+    "program": "IF NOT WALL_AHEAD { MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "repeat 6, if wall left back up else if wall ahead turn right else move",
+    "program": "REPEAT 6 { IF WALL_LEFT { BACK } ELSE { IF WALL_AHEAD { RIGHT } ELSE { MOVE } } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "do 8 times, if wall ahead back up else move fwd",
+    "program": "REPEAT 8 { IF WALL_AHEAD { BACK } ELSE { MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "10 times: check wall left, if clear go left 1 else go fwd",
+    "program": "REPEAT 10 { IF NOT WALL_LEFT { LEFT MOVE } ELSE { MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "do 10 times, if no wall left go left else if no wall right go right else move",
+    "program": "REPEAT 10 { IF NOT WALL_LEFT { LEFT } ELSE { IF NOT WALL_RIGHT { RIGHT } ELSE { MOVE } } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "zigzag forward 5",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "zigzag"
+  },
+  {
+    "instruction": "climb up the stairs",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "climb"
+  },
+  {
+    "instruction": "crawl under the table",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "crawl"
+  },
+  {
+    "instruction": "backflip forward",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "backflip"
+  }
+]

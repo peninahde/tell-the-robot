@@ -1,0 +1,182 @@
+[
+  {
+    "instruction": "fwd 1, back 2",
+    "program": "MOVE BACK BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "turn around",
+    "program": "LEFT LEFT",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "left, back 3, right",
+    "program": "LEFT BACK BACK BACK RIGHT",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "back up 2, left, back 1",
+    "program": "BACK BACK LEFT BACK",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "back 3 then turn right",
+    "program": "BACK BACK BACK RIGHT",
+    "category": "simple",
+    "request": ""
+  },
+  {
+    "instruction": "draw a zigzag: fwd 2, right, fwd 2, left, repeat 3 times, then back 1",
+    "program": "REPEAT 3 { MOVE MOVE RIGHT MOVE MOVE LEFT } BACK",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "make a 2x2 square then turn around",
+    "program": "REPEAT 4 { MOVE MOVE RIGHT } LEFT LEFT",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "go 1, square 6, go right 2",
+    "program": "MOVE REPEAT 4 { REPEAT 6 { MOVE } RIGHT } RIGHT MOVE MOVE",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "go left 1 then make a 2 square",
+    "program": "LEFT MOVE REPEAT 4 { MOVE MOVE RIGHT }",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "rectangle 6 by 2 then turn around",
+    "program": "REPEAT 2 { REPEAT 6 { MOVE } RIGHT RIGHT REPEAT 2 { MOVE } RIGHT RIGHT } LEFT LEFT",
+    "category": "repeat",
+    "request": ""
+  },
+  {
+    "instruction": "go left 2, then fwd until wall ahead, then turn right",
+    "program": "LEFT MOVE MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "turn right, go until wall ahead, then go left 3",
+    "program": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE MOVE",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "turn around, fwd until wall ahead, then back 1",
+    "program": "LEFT LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "fwd until wall ahead, then back up until no wall ahead, then turn left",
+    "program": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "go right until wall ahead, then turn left",
+    "program": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT",
+    "category": "until",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead back else fwd",
+    "program": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead go left 2 else go right 2",
+    "program": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead left else right",
+    "program": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead turn left twice else move",
+    "program": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "if wall ahead move left 3 else move right 3",
+    "program": "IF WALL_AHEAD { LEFT MOVE MOVE MOVE } ELSE { RIGHT MOVE MOVE MOVE }",
+    "category": "if",
+    "request": ""
+  },
+  {
+    "instruction": "repeat 4, if wall ahead turn around else go fwd 2",
+    "program": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "repeat 4, if wall ahead turn right else go fwd",
+    "program": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "do 5, if wall right go back else go left then fwd",
+    "program": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "4 times, if wall ahead back up twice else go fwd",
+    "program": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "repeat 5 times, if wall left move back else move fwd",
+    "program": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+    "category": "combined",
+    "request": ""
+  },
+  {
+    "instruction": "hop forward 4",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "hop"
+  },
+  {
+    "instruction": "jump over that wall",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "jump"
+  },
+  {
+    "instruction": "float forward 2",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "float"
+  },
+  {
+    "instruction": "dive into the pool",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "dive"
+  },
+  {
+    "instruction": "skip ahead 3",
+    "program": "IMPOSSIBLE",
+    "category": "impossible",
+    "request": "skip"
+  }
+]
