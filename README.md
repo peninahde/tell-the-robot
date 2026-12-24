@@ -187,6 +187,10 @@ for version 1, which is what the tool loads.
 
 ## Limitations
 
+- The overlap check for `IMPOSSIBLE` items compares request names exactly. Four of the eight
+  in the test set are close to training requests: carrying, hearing a sound, collecting
+  objects and taking objects. Both models answered all eight correctly, so these items do not
+  account for any of the difference between them.
 - Instructions phrased unlike the training data are often refused or misread.
 - "Turn around", shapes and long nested instructions are the weakest areas on the test set.
 - The test sentences were written by the same model that wrote the training ones, so the score
