@@ -55,7 +55,11 @@ def main(argv: "list[str] | None" = None) -> int:
               "average_seconds": summary.average_seconds,
               "answers": [asdict(a) | {"reply": r, "correct": a not in summary.failed}
                           for a, r in zip(answers, replies)]}
-    who = f"adapted_{Path(args.adapter).name}" if args.adapter else "original"
+    who = "original"
+    if args.adapter:
+        run, epoch = Path(args.adapter).parent.name, Path(args.adapter).name
+        # "robot" is the version 1 run, whose result files are named by epoch alone
+        who = f"adapted_{epoch}" if run == "robot" else f"adapted_{run}_{epoch}"
     path = Path("results") / f"{who}_{args.prompt}_{split}_first_line.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

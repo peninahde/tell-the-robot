@@ -19,3 +19,4 @@ logs/
 # Only the adapter chosen on validation is committed
 adapters/robot/epoch_1/
 adapters/robot/epoch_3/
+adapters/robot_v2/epoch_*/

@@ -46,6 +46,7 @@ def main(argv: "list[str] | None" = None) -> int:
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--accumulate", type=int, default=4, help="examples per weight update")
     parser.add_argument("--tiny", action="store_true", help="two examples per category")
+    parser.add_argument("--extra", type=Path, help="folder with more training and validation examples")
     args = parser.parse_args(argv)
     setup_logging()
 
@@ -57,6 +58,10 @@ def main(argv: "list[str] | None" = None) -> int:
     torch.manual_seed(SETTINGS["seed"])
     train = json.loads(Path("data/train.json").read_text(encoding="utf-8"))
     validation = json.loads(Path("data/validation.json").read_text(encoding="utf-8"))
+    extra_train, extra_validation = [], []
+    if args.extra:
+        extra_train = json.loads((args.extra / "train.json").read_text(encoding="utf-8"))
+        extra_validation = json.loads((args.extra / "validation.json").read_text(encoding="utf-8"))
     model, tokenizer = base.load()
     config = {k: SETTINGS[f"lora_{k}"] for k in ("alpha", "dropout")}
     model = get_peft_model(model, LoraConfig(
@@ -73,15 +78,16 @@ def main(argv: "list[str] | None" = None) -> int:
         return {"input_ids": torch.tensor([ids], device=model.device),
                 "labels": torch.tensor([labels], device=model.device)}
 
-    examples = [batch(r) for r in (tiny_subset(train) if args.tiny else train)]
-    checks = [batch(r) for r in (validation[::6] if args.tiny else validation)]
+    examples = [batch(r) for r in (tiny_subset(train) if args.tiny else train + extra_train)]
+    checks = [batch(r) for r in (validation[::6] if args.tiny else validation + extra_validation)]
     optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad),
                                   lr=SETTINGS["learning_rate"])
     record = {"model": base.MODEL_ID, "revision": base.REVISION, "prompt": args.prompt,
               "settings": SETTINGS | {"epochs": args.epochs, "accumulate": args.accumulate},
               "tokenizer": {"eos_token": tokenizer.eos_token, "pad_token": tokenizer.pad_token,
                             "enable_thinking": False},
-              "examples": len(examples), "trainable_weights": trainable,
+              "examples": len(examples), "extra": str(args.extra) if args.extra else None,
+              "validation_examples": len(checks), "trainable_weights": trainable,
               "hardware": f"{platform.machine()}, {platform.system()} {platform.release()}, "
                           f"{model.device.type}, torch {torch.__version__}",
               "epochs": []}
