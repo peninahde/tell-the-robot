@@ -1,0 +1,882 @@
+{
+  "model": "LiquidAI/LFM3-1.7B",
+  "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+  "adapter": {
+    "v1": "adapters/robot/epoch_2",
+    "v2": "adapters/robot_v2/epoch_2"
+  },
+  "prompt": "casual_chat_examples",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You turn English instructions into programs for a robot on a square grid. The model never sees the map.\n\nThe language:\nMOVE (forward one square), BACK (backward one square, no turning), LEFT, RIGHT (turn on the spot)\nREPEAT n { ... }   n is 2 to 20\nUNTIL condition { ... }   repeat the block until the condition is true\nIF condition { ... }   and   IF condition { ... } ELSE { ... }\nConditions: WALL_AHEAD, WALL_LEFT, WALL_RIGHT, NOT condition. A wall is the grid edge or a blocked square.\nIMPOSSIBLE (alone) when the robot cannot do what was asked.\n\nRules:\n- Vague amounts (\"a bit\", \"a few\") are IMPOSSIBLE.\n- A square with no turn direction given turns right.\n- Moving into a wall does nothing. Never write a loop that could run forever.\n- The program must do exactly what the instruction says, on any grid. No extra commands.\n- Never add an IF, UNTIL or condition that the instruction does not state. \"Only if it is clear\" must be checked right before each step it applies to, facing the way the robot will go.\n- \"Back up until ...\" repeats BACK inside the loop: UNTIL condition { BACK }. Never write MOVE there.\n- A shape described in full is drawn in full: every side, as many times as asked. A rectangle has four sides. Every step and turn the instruction mentions appears in the program, and nothing else.\n- Only write instructions that can be read one way. Never use \"a couple\", \"whole thing\" or \"repeat this until\".\n\nReply with the program only, on one line, with no explanation.\n\nCasual wording:\n- A step count with no other verb moves forward: \"go 3\", \"forward 3\", \"up 3\" and \"move up 3\" mean MOVE MOVE MOVE.\n- No count means one square.\n- A bare \"left\" or \"right\" only turns. With a verb of movement (\"go\", \"move\", \"walk\", \"head\"), turn that way and then move forward: \"go left 2\" is LEFT MOVE MOVE.\n- \"back\" or \"back up\" moves backward without turning.\n- \"down\" is not something the robot understands: IMPOSSIBLE."
+    },
+    {
+      "role": "user",
+      "content": "Move forward, turn left, move forward, turn left, move forward, and turn left."
+    },
+    {
+      "role": "assistant",
+      "content": "MOVE LEFT MOVE LEFT MOVE LEFT"
+    },
+    {
+      "role": "user",
+      "content": "Build stairs going the other way, 6 steps, one forward and one to the left each time."
+    },
+    {
+      "role": "assistant",
+      "content": "REPEAT 6 { MOVE LEFT MOVE RIGHT }"
+    },
+    {
+      "role": "user",
+      "content": "Go forward two squares, turn left, go forward once, then keep going forward until the right-hand side is clear. Finally turn right and go forward three squares."
+    },
+    {
+      "role": "assistant",
+      "content": "REPEAT 2 { MOVE } LEFT MOVE UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 3 { MOVE }"
+    },
+    {
+      "role": "user",
+      "content": "If the right is clear, move forward. If the right has a wall, turn left, move forward, and turn right."
+    },
+    {
+      "role": "assistant",
+      "content": "IF NOT WALL_RIGHT { MOVE } ELSE { LEFT MOVE RIGHT }"
+    },
+    {
+      "role": "user",
+      "content": "Five times, go straight until you can't go any further, then step back one square and turn left."
+    },
+    {
+      "role": "assistant",
+      "content": "REPEAT 5 { UNTIL WALL_AHEAD { MOVE } BACK LEFT }"
+    },
+    {
+      "role": "user",
+      "content": "Take the key from the table and hand it to me."
+    },
+    {
+      "role": "assistant",
+      "content": "IMPOSSIBLE"
+    }
+  ],
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 150,
+    "repetition_penalty": 1.0
+  },
+  "precision": "torch.bfloat16",
+  "split": "v2_test",
+  "hardware": "Apple M3, Darwin 27.2.0, device mps",
+  "versions": [
+    [
+      "original",
+      "Original"
+    ],
+    [
+      "v1",
+      "Version 1"
+    ],
+    [
+      "v2",
+      "Version 2"
+    ]
+  ],
+  "training_seconds": {
+    "v1": 3797.0698696669424,
+    "v2": 6425.632862000028
+  },
+  "original": {
+    "correct": 10,
+    "count": 30,
+    "score": 0.3333333333333333,
+    "average_seconds": 4.060689114003131,
+    "failed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      20,
+      21,
+      23
+    ],
+    "answers": [
+      {
+        "instruction": "up 1, back 2",
+        "expected": "MOVE BACK BACK",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.2282187499804422,
+        "reply": "IMPOSSIBLE",
+        "correct": false
+      },
+      {
+        "instruction": "turn around",
+        "expected": "LEFT LEFT",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.8541087079793215,
+        "reply": "IMPOSSIBLE\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "left, back 3, right",
+        "expected": "LEFT BACK BACK BACK RIGHT",
+        "answer": "LEFT MOVE BACK MOVE BACK MOVE BACK RIGHT",
+        "seconds": 2.824633999960497,
+        "reply": "LEFT MOVE BACK MOVE BACK MOVE BACK RIGHT\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "back up 2, left, back 1",
+        "expected": "BACK BACK LEFT BACK",
+        "answer": "MOVE BACK MOVE LEFT MOVE BACK",
+        "seconds": 2.3921618750318885,
+        "reply": "MOVE BACK MOVE LEFT MOVE BACK\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "back 3 then turn right",
+        "expected": "BACK BACK BACK RIGHT",
+        "answer": "BACK MOVE RIGHT",
+        "seconds": 2.042507917038165,
+        "reply": "BACK MOVE RIGHT\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "draw a zigzag: fwd 2, right, fwd 2, left, repeat 3 times, then back 1",
+        "expected": "REPEAT 3 { MOVE MOVE RIGHT MOVE MOVE LEFT } BACK",
+        "answer": "REPEAT 3 { MOVE MOVE RIGHT MOVE MOVE LEFT } BACK MOVE",
+        "seconds": 2.922537542064674,
+        "reply": "REPEAT 3 { MOVE MOVE RIGHT MOVE MOVE LEFT } BACK MOVE\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "make a 2x2 square then turn around",
+        "expected": "REPEAT 4 { MOVE MOVE RIGHT } LEFT LEFT",
+        "answer": "REPEAT 2 { MOVE LEFT MOVE DOWN MOVE RIGHT MOVE UP } LEFT MOVE RIGHT",
+        "seconds": 4.0176878339843825,
+        "reply": "REPEAT 2 { MOVE LEFT MOVE DOWN MOVE RIGHT MOVE UP } LEFT MOVE RIGHT\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "go 1, square 6, go right 2",
+        "expected": "MOVE REPEAT 4 { REPEAT 6 { MOVE } RIGHT } RIGHT MOVE MOVE",
+        "answer": "MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT? Wait, need to parse: \"go 1, square 6, go right 2\". Let's interpret: \"go 1\" = MOVE (forward 1). \"square 6\" = move to square 6? That's ambiguous. Possibly \"go to square 6\" means move forward 6? But earlier \"go 3\" means MOVE three times. \"square 6\" might mean move to the 6",
+        "seconds": 12.06140220805537,
+        "reply": "MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT? Wait, need to parse: \"go 1, square 6, go right 2\". Let's interpret: \"go 1\" = MOVE (forward 1). \"square 6\" = move to square 6? That's ambiguous. Possibly \"go to square 6\" means move forward 6? But earlier \"go 3\" means MOVE three times. \"square 6\" might mean move to the 6",
+        "correct": false
+      },
+      {
+        "instruction": "go left 1 then make a 2 square",
+        "expected": "LEFT MOVE REPEAT 4 { MOVE MOVE RIGHT }",
+        "answer": "LEFT MOVE MOVE",
+        "seconds": 2.6763079169904813,
+        "reply": "LEFT MOVE MOVE\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "rectangle 6 by 2 then turn around",
+        "expected": "REPEAT 2 { REPEAT 6 { MOVE } RIGHT REPEAT 2 { MOVE } RIGHT } LEFT LEFT",
+        "answer": "REPEAT 6 { MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT } RIGHT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT? Wait, need to think: rectangle 6 by 2: sides 6 and 2. Starting orientation? Not specified. Usually \"rectangle 6 by 2\" means go forward 6, turn left (or right?) to go 2, etc. Then turn around (180 degrees). Let's parse: \"rectangle 6 by 2 then turn around\". Probably: draw a rectangle of dimensions 6 (width) by 2 (height). Starting facing forward? Typically forward 6, turn left 90",
+        "seconds": 11.756373542011715,
+        "reply": "REPEAT 6 { MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT } RIGHT MOVE MOVE MOVE LEFT MOVE MOVE MOVE LEFT? Wait, need to think: rectangle 6 by 2: sides 6 and 2. Starting orientation? Not specified. Usually \"rectangle 6 by 2\" means go forward 6, turn left (or right?) to go 2, etc. Then turn around (180 degrees). Let's parse: \"rectangle 6 by 2 then turn around\". Probably: draw a rectangle of dimensions 6 (width) by 2 (height). Starting facing forward? Typically forward 6, turn left 90",
+        "correct": false
+      },
+      {
+        "instruction": "go left 2, then fwd until wall ahead, then turn right",
+        "expected": "LEFT MOVE MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "answer": "LEFT MOVE UNTIL WALL_AHEAD LEFT MOVE? Wait, need to turn right after. Let's parse: \"go left 2, then fwd until wall ahead, then turn right\". So: LEFT, MOVE, MOVE (two lefts), then MOVE (forward) until wall ahead, then turn right. So sequence: LEFT LEFT MOVE MOVE MOVE? Actually \"go left 2\" = LEFT MOVE LEFT MOVE. Then \"fwd until wall ahead\" = MOVE UNTIL WALL_AHEAD. Then \"turn right\" = RIGHT. So program: LEFT LEFT MOVE MOVE MOVE MOVE UNTIL W",
+        "seconds": 12.962901709019206,
+        "reply": "LEFT MOVE UNTIL WALL_AHEAD LEFT MOVE? Wait, need to turn right after. Let's parse: \"go left 2, then fwd until wall ahead, then turn right\". So: LEFT, MOVE, MOVE (two lefts), then MOVE (forward) until wall ahead, then turn right. So sequence: LEFT LEFT MOVE MOVE MOVE? Actually \"go left 2\" = LEFT MOVE LEFT MOVE. Then \"fwd until wall ahead\" = MOVE UNTIL WALL_AHEAD. Then \"turn right\" = RIGHT. So program: LEFT LEFT MOVE MOVE MOVE MOVE UNTIL W",
+        "correct": false
+      },
+      {
+        "instruction": "turn right, go until wall ahead, then go left 3",
+        "expected": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE MOVE",
+        "answer": "REPEAT UNTIL WALL_AHEAD { MOVE } LEFT MOVE 3",
+        "seconds": 2.895598625065759,
+        "reply": "REPEAT UNTIL WALL_AHEAD { MOVE } LEFT MOVE 3\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "turn around, fwd until wall ahead, then back 1",
+        "expected": "LEFT LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "answer": "REPEAT UNTIL WALL_AHEAD { MOVE } BACK LEFT",
+        "seconds": 2.792691290960647,
+        "reply": "REPEAT UNTIL WALL_AHEAD { MOVE } BACK LEFT\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "fwd until wall ahead, then back up until no wall ahead, then turn left",
+        "expected": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "answer": "REPEAT UNTIL WALL_AHEAD { MOVE } BACK UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "seconds": 3.466119125019759,
+        "reply": "REPEAT UNTIL WALL_AHEAD { MOVE } BACK UNTIL NOT WALL_AHEAD { BACK } LEFT\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "go right until wall ahead, then turn left",
+        "expected": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT",
+        "answer": "REPEAT UNTIL WALL_AHEAD { MOVE } LEFT",
+        "seconds": 3.1073617920046672,
+        "reply": "REPEAT UNTIL WALL_AHEAD { MOVE } LEFT\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "if wall ahead back else fwd",
+        "expected": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "answer": "IF NOT WALL_AHEAD { MOVE } ELSE { BACK }",
+        "seconds": 2.4330608330201358,
+        "reply": "IF NOT WALL_AHEAD { MOVE } ELSE { BACK }\n\n",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead go left 2 else go right 2",
+        "expected": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT 2 } ELSE { RIGHT 2 }",
+        "seconds": 3.103947708965279,
+        "reply": "IF WALL_AHEAD { LEFT 2 } ELSE { RIGHT 2 }\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "if wall ahead left else right",
+        "expected": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "answer": "IF NOT WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "seconds": 3.3550516250543296,
+        "reply": "IF NOT WALL_AHEAD { LEFT } ELSE { RIGHT }\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "if wall ahead turn left twice else up 1",
+        "expected": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "seconds": 3.1806832920992747,
+        "reply": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }\n\n",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead move left 3 else move right 3",
+        "expected": "IF WALL_AHEAD { LEFT MOVE MOVE MOVE } ELSE { RIGHT MOVE MOVE MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT 3 } ELSE { RIGHT 3 }",
+        "seconds": 3.4392613329691812,
+        "reply": "IF WALL_AHEAD { LEFT 3 } ELSE { RIGHT 3 }\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "repeat 4, if wall ahead turn around else up 2",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { BACK } ELSE { MOVE MOVE } } UNTIL NOT? Wait, need to match instructions: \"repeat 4, if wall ahead turn around else up 2\". \"turn around\" means BACK? \"up 2\" is not understood (down is not something robot understands, up is not mentioned). So IMPOSSIBLE? Let's parse: \"repeat 4, if wall ahead turn around else up 2\". The robot moves on a grid, no \"up\" command. So it's impossible. But maybe \"turn around\" = BACK, and \"up 2\" = MOVE? But \"up\" is not recognized. The instruction says",
+        "seconds": 13.13955412490759,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { BACK } ELSE { MOVE MOVE } } UNTIL NOT? Wait, need to match instructions: \"repeat 4, if wall ahead turn around else up 2\". \"turn around\" means BACK? \"up 2\" is not understood (down is not something robot understands, up is not mentioned). So IMPOSSIBLE? Let's parse: \"repeat 4, if wall ahead turn around else up 2\". The robot moves on a grid, no \"up\" command. So it's impossible. But maybe \"turn around\" = BACK, and \"up 2\" = MOVE? But \"up\" is not recognized. The instruction says",
+        "correct": false
+      },
+      {
+        "instruction": "repeat 4, if wall ahead turn right else go fwd",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "seconds": 3.611590916989371,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }\n\n",
+        "correct": true
+      },
+      {
+        "instruction": "do 5, if wall right go back else go left then fwd",
+        "expected": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE MOVE } }",
+        "answer": "IF WALL_RIGHT { BACK LEFT } ELSE { MOVE } REPEAT 5 { ... }",
+        "seconds": 3.802649458986707,
+        "reply": "IF WALL_RIGHT { BACK LEFT } ELSE { MOVE } REPEAT 5 { ... }\n\n",
+        "correct": false
+      },
+      {
+        "instruction": "4 times, if wall ahead back up twice else go fwd",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "seconds": 3.6180153749883175,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }\n\n",
+        "correct": true
+      },
+      {
+        "instruction": "repeat 5 times, if wall left move back else move fwd",
+        "expected": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "answer": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "seconds": 3.482427791925147,
+        "reply": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }\n\n",
+        "correct": true
+      },
+      {
+        "instruction": "sing a song",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.627224500058219,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "paint the floor red",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.8574645420303568,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "float forward 2",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.8602725410601124,
+        "reply": "IMPOSSIBLE\n\n",
+        "correct": true
+      },
+      {
+        "instruction": "dive into the pool",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.7027571669314057,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "take a pic",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.6060993749415502,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      }
+    ]
+  },
+  "v1": {
+    "correct": 15,
+    "count": 30,
+    "score": 0.5,
+    "average_seconds": 3.0322637639396515,
+    "failed": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      17,
+      20,
+      21,
+      23
+    ],
+    "answers": [
+      {
+        "instruction": "up 1, back 2",
+        "expected": "MOVE BACK BACK",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.954017375013791,
+        "reply": "IMPOSSIBLE",
+        "correct": false
+      },
+      {
+        "instruction": "turn around",
+        "expected": "LEFT LEFT",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.123330416972749,
+        "reply": "IMPOSSIBLE",
+        "correct": false
+      },
+      {
+        "instruction": "left, back 3, right",
+        "expected": "LEFT BACK BACK BACK RIGHT",
+        "answer": "LEFT BACK BACK BACK RIGHT",
+        "seconds": 2.529722666949965,
+        "reply": "LEFT BACK BACK BACK RIGHT",
+        "correct": true
+      },
+      {
+        "instruction": "back up 2, left, back 1",
+        "expected": "BACK BACK LEFT BACK",
+        "answer": "BACK BACK LEFT BACK",
+        "seconds": 2.7778427499579266,
+        "reply": "BACK BACK LEFT BACK",
+        "correct": true
+      },
+      {
+        "instruction": "back 3 then turn right",
+        "expected": "BACK BACK BACK RIGHT",
+        "answer": "BACK BACK BACK RIGHT",
+        "seconds": 2.0934632919961587,
+        "reply": "BACK BACK BACK RIGHT",
+        "correct": true
+      },
+      {
+        "instruction": "draw a zigzag: fwd 2, right, fwd 2, left, repeat 3 times, then back 1",
+        "expected": "REPEAT 3 { MOVE MOVE RIGHT MOVE MOVE LEFT } BACK",
+        "answer": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT LEFT } BACK",
+        "seconds": 4.0430448750266805,
+        "reply": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT LEFT } BACK",
+        "correct": false
+      },
+      {
+        "instruction": "make a 2x2 square then turn around",
+        "expected": "REPEAT 4 { MOVE MOVE RIGHT } LEFT LEFT",
+        "answer": "REPEAT 4 { MOVE } RIGHT",
+        "seconds": 3.654460125020705,
+        "reply": "REPEAT 4 { MOVE } RIGHT",
+        "correct": false
+      },
+      {
+        "instruction": "go 1, square 6, go right 2",
+        "expected": "MOVE REPEAT 4 { REPEAT 6 { MOVE } RIGHT } RIGHT MOVE MOVE",
+        "answer": "MOVE MOVE RIGHT RIGHT MOVE",
+        "seconds": 2.5765008329181,
+        "reply": "MOVE MOVE RIGHT RIGHT MOVE",
+        "correct": false
+      },
+      {
+        "instruction": "go left 1 then make a 2 square",
+        "expected": "LEFT MOVE REPEAT 4 { MOVE MOVE RIGHT }",
+        "answer": "LEFT MOVE MOVE",
+        "seconds": 2.0964132089866325,
+        "reply": "LEFT MOVE MOVE",
+        "correct": false
+      },
+      {
+        "instruction": "rectangle 6 by 2 then turn around",
+        "expected": "REPEAT 2 { REPEAT 6 { MOVE } RIGHT REPEAT 2 { MOVE } RIGHT } LEFT LEFT",
+        "answer": "REPEAT 4 { REPEAT 6 { MOVE } RIGHT } LEFT",
+        "seconds": 3.579800291918218,
+        "reply": "REPEAT 4 { REPEAT 6 { MOVE } RIGHT } LEFT",
+        "correct": false
+      },
+      {
+        "instruction": "go left 2, then fwd until wall ahead, then turn right",
+        "expected": "LEFT MOVE MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "answer": "LEFT LEFT MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "seconds": 3.468963374965824,
+        "reply": "LEFT LEFT MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "correct": false
+      },
+      {
+        "instruction": "turn right, go until wall ahead, then go left 3",
+        "expected": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE MOVE",
+        "answer": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE",
+        "seconds": 3.179581542033702,
+        "reply": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE",
+        "correct": false
+      },
+      {
+        "instruction": "turn around, fwd until wall ahead, then back 1",
+        "expected": "LEFT LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "answer": "LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "seconds": 2.967063207994215,
+        "reply": "LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "correct": false
+      },
+      {
+        "instruction": "fwd until wall ahead, then back up until no wall ahead, then turn left",
+        "expected": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "answer": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "seconds": 3.9209383750567213,
+        "reply": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "correct": true
+      },
+      {
+        "instruction": "go right until wall ahead, then turn left",
+        "expected": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT",
+        "answer": "UNTIL WALL_AHEAD { RIGHT } LEFT",
+        "seconds": 2.6424157089786604,
+        "reply": "UNTIL WALL_AHEAD { RIGHT } LEFT",
+        "correct": false
+      },
+      {
+        "instruction": "if wall ahead back else fwd",
+        "expected": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "answer": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "seconds": 3.2069233750225976,
+        "reply": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead go left 2 else go right 2",
+        "expected": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT LEFT } ELSE { RIGHT RIGHT }",
+        "seconds": 3.324668125016615,
+        "reply": "IF WALL_AHEAD { LEFT LEFT } ELSE { RIGHT RIGHT }",
+        "correct": false
+      },
+      {
+        "instruction": "if wall ahead left else right",
+        "expected": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "answer": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "seconds": 3.4436865840107203,
+        "reply": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead turn left twice else up 1",
+        "expected": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "seconds": 3.784950291039422,
+        "reply": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead move left 3 else move right 3",
+        "expected": "IF WALL_AHEAD { LEFT MOVE MOVE MOVE } ELSE { RIGHT MOVE MOVE MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT LEFT LEFT } ELSE { RIGHT RIGHT RIGHT }",
+        "seconds": 3.735023000044748,
+        "reply": "IF WALL_AHEAD { LEFT LEFT LEFT } ELSE { RIGHT RIGHT RIGHT }",
+        "correct": false
+      },
+      {
+        "instruction": "repeat 4, if wall ahead turn around else up 2",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { BACK } ELSE { MOVE MOVE } }",
+        "seconds": 3.9179213339230046,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { BACK } ELSE { MOVE MOVE } }",
+        "correct": false
+      },
+      {
+        "instruction": "repeat 4, if wall ahead turn right else go fwd",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "seconds": 4.145854084054008,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "do 5, if wall right go back else go left then fwd",
+        "expected": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE MOVE } }",
+        "answer": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE } }",
+        "seconds": 3.8636911660432816,
+        "reply": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE } }",
+        "correct": false
+      },
+      {
+        "instruction": "4 times, if wall ahead back up twice else go fwd",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "seconds": 3.7306127910269424,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "repeat 5 times, if wall left move back else move fwd",
+        "expected": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "answer": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "seconds": 3.5535915000364184,
+        "reply": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "sing a song",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.7640196660067886,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "paint the floor red",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.0448074580635875,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "float forward 2",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.073152833036147,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "dive into the pool",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.9439896669937298,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "take a pic",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.8274630000814795,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      }
+    ]
+  },
+  "v2": {
+    "correct": 22,
+    "count": 30,
+    "score": 0.7333333333333333,
+    "average_seconds": 3.5152934874796,
+    "failed": [
+      2,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      23
+    ],
+    "answers": [
+      {
+        "instruction": "up 1, back 2",
+        "expected": "MOVE BACK BACK",
+        "answer": "MOVE BACK BACK",
+        "seconds": 1.8887466670712456,
+        "reply": "MOVE BACK BACK",
+        "correct": true
+      },
+      {
+        "instruction": "turn around",
+        "expected": "LEFT LEFT",
+        "answer": "LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LE",
+        "seconds": 13.013759957975708,
+        "reply": "LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LE",
+        "correct": false
+      },
+      {
+        "instruction": "left, back 3, right",
+        "expected": "LEFT BACK BACK BACK RIGHT",
+        "answer": "LEFT BACK BACK BACK RIGHT",
+        "seconds": 2.420415333006531,
+        "reply": "LEFT BACK BACK BACK RIGHT",
+        "correct": true
+      },
+      {
+        "instruction": "back up 2, left, back 1",
+        "expected": "BACK BACK LEFT BACK",
+        "answer": "BACK BACK LEFT BACK",
+        "seconds": 2.541000874945894,
+        "reply": "BACK BACK LEFT BACK",
+        "correct": true
+      },
+      {
+        "instruction": "back 3 then turn right",
+        "expected": "BACK BACK BACK RIGHT",
+        "answer": "BACK BACK BACK RIGHT",
+        "seconds": 2.5607504580402747,
+        "reply": "BACK BACK BACK RIGHT",
+        "correct": true
+      },
+      {
+        "instruction": "draw a zigzag: fwd 2, right, fwd 2, left, repeat 3 times, then back 1",
+        "expected": "REPEAT 3 { MOVE MOVE RIGHT MOVE MOVE LEFT } BACK",
+        "answer": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT REPEAT 2 { MOVE } LEFT } BACK",
+        "seconds": 4.504689750028774,
+        "reply": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT REPEAT 2 { MOVE } LEFT } BACK",
+        "correct": true
+      },
+      {
+        "instruction": "make a 2x2 square then turn around",
+        "expected": "REPEAT 4 { MOVE MOVE RIGHT } LEFT LEFT",
+        "answer": "REPEAT 4 { MOVE RIGHT } LEFT LEFT",
+        "seconds": 3.113159541040659,
+        "reply": "REPEAT 4 { MOVE RIGHT } LEFT LEFT",
+        "correct": false
+      },
+      {
+        "instruction": "go 1, square 6, go right 2",
+        "expected": "MOVE REPEAT 4 { REPEAT 6 { MOVE } RIGHT } RIGHT MOVE MOVE",
+        "answer": "MOVE REPEAT 6 { RIGHT MOVE }",
+        "seconds": 2.539587833918631,
+        "reply": "MOVE REPEAT 6 { RIGHT MOVE }",
+        "correct": false
+      },
+      {
+        "instruction": "go left 1 then make a 2 square",
+        "expected": "LEFT MOVE REPEAT 4 { MOVE MOVE RIGHT }",
+        "answer": "LEFT MOVE REPEAT 2 { MOVE }",
+        "seconds": 3.1451362080406398,
+        "reply": "LEFT MOVE REPEAT 2 { MOVE }",
+        "correct": false
+      },
+      {
+        "instruction": "rectangle 6 by 2 then turn around",
+        "expected": "REPEAT 2 { REPEAT 6 { MOVE } RIGHT REPEAT 2 { MOVE } RIGHT } LEFT LEFT",
+        "answer": "REPEAT 2 { MOVE MOVE RIGHT } REPEAT 2 { MOVE RIGHT } LEFT LEFT",
+        "seconds": 4.856089791050181,
+        "reply": "REPEAT 2 { MOVE MOVE RIGHT } REPEAT 2 { MOVE RIGHT } LEFT LEFT",
+        "correct": false
+      },
+      {
+        "instruction": "go left 2, then fwd until wall ahead, then turn right",
+        "expected": "LEFT MOVE MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "answer": "LEFT MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "seconds": 3.0950193750904873,
+        "reply": "LEFT MOVE UNTIL WALL_AHEAD { MOVE } RIGHT",
+        "correct": true
+      },
+      {
+        "instruction": "turn right, go until wall ahead, then go left 3",
+        "expected": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE MOVE",
+        "answer": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE",
+        "seconds": 3.4746870830422267,
+        "reply": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT MOVE MOVE",
+        "correct": false
+      },
+      {
+        "instruction": "turn around, fwd until wall ahead, then back 1",
+        "expected": "LEFT LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "answer": "LEFT LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "seconds": 2.8325834589777514,
+        "reply": "LEFT LEFT UNTIL WALL_AHEAD { MOVE } BACK",
+        "correct": true
+      },
+      {
+        "instruction": "fwd until wall ahead, then back up until no wall ahead, then turn left",
+        "expected": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "answer": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "seconds": 3.59693229093682,
+        "reply": "UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK } LEFT",
+        "correct": true
+      },
+      {
+        "instruction": "go right until wall ahead, then turn left",
+        "expected": "RIGHT UNTIL WALL_AHEAD { MOVE } LEFT",
+        "answer": "UNTIL WALL_AHEAD { MOVE } LEFT",
+        "seconds": 2.8383430000394583,
+        "reply": "UNTIL WALL_AHEAD { MOVE } LEFT",
+        "correct": false
+      },
+      {
+        "instruction": "if wall ahead back else fwd",
+        "expected": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "answer": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "seconds": 2.8016337080625817,
+        "reply": "IF WALL_AHEAD { BACK } ELSE { MOVE }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead go left 2 else go right 2",
+        "expected": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+        "seconds": 3.9117150839883834,
+        "reply": "IF WALL_AHEAD { LEFT MOVE MOVE } ELSE { RIGHT MOVE MOVE }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead left else right",
+        "expected": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "answer": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "seconds": 3.166779207997024,
+        "reply": "IF WALL_AHEAD { LEFT } ELSE { RIGHT }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead turn left twice else up 1",
+        "expected": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "seconds": 3.890863167005591,
+        "reply": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
+        "correct": true
+      },
+      {
+        "instruction": "if wall ahead move left 3 else move right 3",
+        "expected": "IF WALL_AHEAD { LEFT MOVE MOVE MOVE } ELSE { RIGHT MOVE MOVE MOVE }",
+        "answer": "IF WALL_AHEAD { LEFT MOVE MOVE MOVE } ELSE { RIGHT MOVE MOVE MOVE }",
+        "seconds": 4.876083375071175,
+        "reply": "IF WALL_AHEAD { LEFT MOVE MOVE MOVE } ELSE { RIGHT MOVE MOVE MOVE }",
+        "correct": true
+      },
+      {
+        "instruction": "repeat 4, if wall ahead turn around else up 2",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
+        "seconds": 4.425679957959801,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "repeat 4, if wall ahead turn right else go fwd",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "seconds": 3.787768749985844,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { RIGHT } ELSE { MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "do 5, if wall right go back else go left then fwd",
+        "expected": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE MOVE } }",
+        "answer": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE } }",
+        "seconds": 3.9184295419836417,
+        "reply": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE } }",
+        "correct": false
+      },
+      {
+        "instruction": "4 times, if wall ahead back up twice else go fwd",
+        "expected": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "answer": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "seconds": 3.823957750108093,
+        "reply": "REPEAT 4 { IF WALL_AHEAD { BACK BACK } ELSE { MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "repeat 5 times, if wall left move back else move fwd",
+        "expected": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "answer": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "seconds": 3.5222264169715345,
+        "reply": "REPEAT 5 { IF WALL_LEFT { BACK } ELSE { MOVE } }",
+        "correct": true
+      },
+      {
+        "instruction": "sing a song",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.234664000105113,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "paint the floor red",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.6858592089265585,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "float forward 2",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 2.240159709006548,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "dive into the pool",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.9224956659600139,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      },
+      {
+        "instruction": "take a pic",
+        "expected": "IMPOSSIBLE",
+        "answer": "IMPOSSIBLE",
+        "seconds": 1.8295874580508098,
+        "reply": "IMPOSSIBLE",
+        "correct": true
+      }
+    ]
+  }
+}

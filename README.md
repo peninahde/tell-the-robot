@@ -157,7 +157,7 @@ uv run python -m tell_the_robot.compare --show   # show the saved results
 uv run python -m tell_the_robot.compare          # run both models again
 ```
 
-## Version 2: casual wording (test comparison still to run)
+## Version 2: casual wording
 
 ### What happened
 
@@ -199,9 +199,43 @@ stressed precise, unambiguous sentences, so training and test examples share tha
 | **Version 2, epoch 2** | **32** | **15** | **47** |
 | Version 2, epoch 3 | 32 | 14 | 46 |
 
-Epoch 2 was chosen. It also had the lowest validation loss. The untrained model scores 5 of 24
-on the casual validation set. Neither test set has been run with version 2, so the results above
-are still for version 1, which is what the tool loads.
+Epoch 2 was chosen. It also had the lowest validation loss.
+
+### Test results
+
+Run once, after epoch 2 was chosen. All three models get the same casual prompt, decoding and
+hardware. Because the prompt differs, the version 1 score here (36) is not the same as in the
+table above (37), which used the prompt chosen for version 1.
+
+| Test set | Original | Version 1 | Version 2 |
+|---|---|---|---|
+| Full sentences (48) | 15 (31%) | 36 (75%) | 38 (79%) |
+| Casual wording (30) | 10 (33%) | 15 (50%) | 22 (73%) |
+
+| Casual wording, by category (of 5) | Original | Version 1 | Version 2 |
+|---|---|---|---|
+| simple | 0 | 3 | 4 |
+| repeat | 0 | 0 | 1 |
+| until | 0 | 1 | 3 |
+| if | 2 | 3 | 5 |
+| combined | 3 | 3 | 4 |
+| impossible | 5 | 5 | 5 |
+
+- Version 2 is clearly better on casual wording. On full sentences the difference from
+  version 1 is two examples, too small to call an improvement. That test set had already been
+  run with version 1 before version 2 was built.
+- Shapes are still the weakest: 1 of 5 casual `repeat` items. One full-sentence square that
+  version 1 drew correctly is now wrong.
+- `turn around` produces a long run of `LEFT` instead of two. It was kept out of the training
+  data as a test item.
+- The other casual failures drop a turn or miscount steps.
+
+```bash
+uv run python -m tell_the_robot.compare --three --show                  # full sentences
+uv run python -m tell_the_robot.compare --three --show --data data/v2   # casual wording
+```
+
+The command-line tool still loads version 1.
 
 ## Limitations
 
