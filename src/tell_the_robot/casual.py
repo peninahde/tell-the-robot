@@ -53,20 +53,31 @@ def system_prompt() -> str:
     return f"{g.SYSTEM_PROMPT[:start]}{CASUAL_RULES}\n\n{STYLE}"
 
 
-def build_messages(category: str, batch: int) -> list[dict]:
+# Training only: what version 1 got wrong on the casual validation set
+TRAIN_NOTE = """Use "go left", "go right", "move left", "move right", "up 2" and shape words \
+(square, rectangle, U shape) often, on their own and inside longer requests."""
+
+
+def build_messages(category: str, batch: int, training: bool = False) -> list[dict]:
     messages = g.build_messages(category, batch)
-    return [{"role": "system", "content": system_prompt()}, messages[1]]
+    system = f"{system_prompt()}\n{TRAIN_NOTE}" if training else system_prompt()
+    return [{"role": "system", "content": system}, messages[1]]
 
 
 def _wording(text: str) -> str:
     return "".join(c for c in text.lower() if c.isalnum())
 
 
-def collect(ask, splits: list[str], existing: list[Example],
+def collect(ask, splits: list[str], existing: list[Example], same_split: list[Example] = (),
             max_calls: int = MAX_CALLS) -> tuple[dict[str, list[Example]], dict]:
-    """New examples for `splits`, none sharing a behaviour or wording with `existing` or each other."""
+    """New examples for `splits`, none sharing a behaviour or wording with `existing` or each other.
+
+    `same_split` holds earlier examples of the split being written: a new wording of one of
+    their behaviours is welcome, a repeated wording is not.
+    """
     taken = {subject_of(e) for e in existing}
-    wordings = {_wording(e.instruction) for e in existing} | {_wording(p) for p in SEEN_ALREADY}
+    wordings = {_wording(e.instruction) for e in [*existing, *same_split]}
+    wordings |= {_wording(p) for p in SEEN_ALREADY}
     results = {split: [] for split in splits}
     usage = {"calls": 0, "cost_usd": 0.0}
     for category in CATEGORIES:
@@ -78,7 +89,7 @@ def collect(ask, splits: list[str], existing: list[Example],
             usage["calls"] += 1
             batch += 1
             try:
-                response = ask(build_messages(category, batch - 1))
+                response = ask(build_messages(category, batch - 1, "train" in splits))
                 items = json.loads(response["choices"][0]["message"]["content"])["examples"]
                 found = [g.usable(item, category) for item in items]
             except (urllib.error.URLError, TimeoutError, KeyError, TypeError,
@@ -114,9 +125,14 @@ def main(argv: "list[str] | None" = None) -> int:
         if any((out / f"{split}.json").exists() for split in args.splits):
             raise g.GenerationError(f"{out} already has these splits; they are locked")
         api_key = g.read_api_key()
-        existing = [e for path in [*Path("data").glob("*.json"), *out.glob("*.json")]
-                    if path.stem in PER_CATEGORY for e in _load(path)]
-        results, usage = collect(lambda m: g.call_openrouter(m, api_key), args.splits, existing)
+        paths = [path for path in [*Path("data").glob("*.json"), *out.glob("*.json")]
+                 if path.stem in PER_CATEGORY]
+        same_split = [e for path in paths if path.stem == "train" and "train" in args.splits
+                      for e in _load(path)]
+        existing = [e for path in paths if not (path.stem == "train" and "train" in args.splits)
+                    for e in _load(path)]
+        results, usage = collect(lambda m: g.call_openrouter(m, api_key), args.splits, existing,
+                                 same_split)
     except g.GenerationError as error:
         logger.error("%s", error)
         return 1
@@ -140,9 +156,9 @@ def main(argv: "list[str] | None" = None) -> int:
         (out / f"{split}.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
         flagged[split], spent = check_labels(rows, ask_checker)
         cost += spent
-    (out / "review.md").write_text(review_report(flagged), encoding="utf-8")
+    (out / f"review_{'_'.join(args.splits)}.md").write_text(review_report(flagged), encoding="utf-8")
     record = {"model": g.MODEL, "settings": g.SETTINGS, "checker": CHECKER_MODEL,
-              "generated_at": datetime.now(timezone.utc).isoformat(), "system_prompt": system_prompt(),
+              "generated_at": datetime.now(timezone.utc).isoformat(), "system_prompt": build_messages("simple", 0, "train" in args.splits)[0]["content"],
               "category_briefs": g.CATEGORY_BRIEFS, "focus": g.FOCUS, "usage": usage,
               "checker_cost_usd": cost}
     (out / f"generation_{'_'.join(args.splits)}.json").write_text(
