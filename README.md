@@ -68,14 +68,15 @@ is needed to run the tool.
 uv sync
 uv run tell-the-robot                    # asks which model to use
 uv run tell-the-robot --mode original
-uv run tell-the-robot --mode adapted     # loads adapters/robot/epoch_2
+uv run tell-the-robot --mode adapted     # loads adapters/robot_v2/epoch_2
 uv run tell-the-robot --help
 ```
 
 At startup it shows the base model, the mode and, in adapted mode, the adapter. For each
 instruction it prints the program and the time taken, says in plain English what the program
 does, and shows the robot walking it on a fixed demonstration map. The map is seen from above,
-but directions are the robot's own. Log lines go to `logs/tell_the_robot.log`; add
+but directions are the robot's own. The tool uses version 2 (see below) and gives both modes the
+same casual prompt. Log lines go to `logs/tell_the_robot.log`; add
 `--show-logs` to see them on screen.
 
 ## The data
@@ -235,7 +236,10 @@ uv run python -m tell_the_robot.compare --three --show                  # full s
 uv run python -m tell_the_robot.compare --three --show --data data/v2   # casual wording
 ```
 
-The command-line tool still loads version 1.
+The command-line tool loads version 2. After switching, four short phrases that had failed by
+hand (never used in training) were tried: `right` and `move right` were correct, while `up 2`
+(answered `IMPOSSIBLE`) and `move left until you hit the wall` were still wrong. To load
+version 1 instead: `uv run tell-the-robot --mode adapted --adapter adapters/robot/epoch_2`.
 
 ## Limitations
 

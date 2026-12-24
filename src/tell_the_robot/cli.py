@@ -25,8 +25,8 @@ from tell_the_robot.reply import program_line
 logger = logging.getLogger("tell_the_robot.cli")
 
 ROOT = Path(__file__).resolve().parents[2]
-ADAPTER = ROOT / "adapters/robot/epoch_2"  # chosen on validation
-PROMPT = "rules_chat_examples"             # chosen on validation
+ADAPTER = ROOT / "adapters/robot_v2/epoch_2"  # chosen on validation
+PROMPT = "casual_chat_examples"              # the prompt it was trained with, for both modes
 LOG_FILE = ROOT / "logs/tell_the_robot.log"
 MODES = ("original", "adapted")
 EXIT_WORDS = ("exit", "quit")
@@ -34,7 +34,9 @@ EXAMPLES = ("turn right",
             "go forward 3 steps",
             "back up 2 squares",
             "go forward until you reach a wall, then turn right",
-            "draw a square with sides of 3 steps")
+            "draw a square with sides of 3 steps",
+            "left then back 2",
+            "fwd until wall ahead, then turn right")
 
 
 def load_session(mode: str, adapter: Path):
@@ -98,7 +100,7 @@ def answer_loop(console: Console, ask) -> None:
     console.print("\nYou watch the map from above, but directions are [bold]the robot's own[/], "
                   "as if you were standing where it is:")
     console.print("[bold]forward[/] is wherever its arrow points, and [bold]left[/] and "
-                  "[bold]right[/] turn it. There is no up or down.")
+                  "[bold]right[/] turn it. There is no down, and 'up' (for forward) often fails.")
     console.print("\nTry:")
     for example in EXAMPLES:
         console.print(f"  [cyan]•[/] {example}")
@@ -131,7 +133,7 @@ def main(argv: "list[str] | None" = None, console: "Console | None" = None) -> i
         prog="tell-the-robot",
         description="Turn plain English instructions into programs for a robot on a grid.",
         epilog="The first run downloads the base model. The trained adapter is in "
-               "adapters/robot/epoch_2 and loads by itself in adapted mode.")
+               "adapters/robot_v2/epoch_2 and loads by itself in adapted mode.")
     parser.add_argument("--mode", choices=MODES, help="which model to use (asked if left out)")
     parser.add_argument("--adapter", type=Path, default=ADAPTER, help="adapter folder for adapted mode")
     parser.add_argument("--show-logs", action="store_true", help="also print the log lines on screen")
