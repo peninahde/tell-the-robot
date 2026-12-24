@@ -103,3 +103,8 @@ def test_a_program_that_never_ends_is_stopped_and_marked_unfinished(text):
 @pytest.mark.parametrize("steps, finished", [(STEP_LIMIT, True), (STEP_LIMIT + 1, False)])
 def test_a_program_may_use_exactly_the_step_limit_but_no_more(steps, finished):
     assert run_program(("LEFT",) * steps, MIDDLE).finished is finished
+
+
+def test_every_step_records_where_the_robot_is_and_which_way_it_faces():
+    result = run("MOVE RIGHT MOVE")
+    assert result.states == (((3, 3), "N"), ((3, 2), "N"), ((3, 2), "E"), ((4, 2), "E"))
