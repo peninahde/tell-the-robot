@@ -17,7 +17,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from tell_the_robot import model as base
-from tell_the_robot.display import show_logo
+from tell_the_robot.display import show_logo, show_robot
 from tell_the_robot.logging_setup import setup_logging
 from tell_the_robot.prompts import build_messages
 from tell_the_robot.reply import program_line
@@ -89,6 +89,7 @@ def show_error(console: Console, title: str, error: Exception) -> None:
 
 def answer_loop(console: Console, ask) -> None:
     console.print("\nType an instruction for the robot, or [bold]exit[/] to leave.")
+    console.print("[dim]Every instruction starts the robot on the same spot of the same map.[/]")
     while True:
         console.print()
         instruction = console.input("[bold cyan]you   > [/]").strip()
@@ -108,6 +109,9 @@ def answer_loop(console: Console, ask) -> None:
         shown = f"[bold green]{escape(program)}[/]" if program else "[yellow](no program)[/]"
         console.print(f"[bold green]robot >[/] {shown}")
         console.print(f"[dim]        {seconds:.2f} seconds[/]")
+        if program:
+            console.print()
+            show_robot(console, program)
 
 
 def main(argv: "list[str] | None" = None, console: "Console | None" = None) -> int:

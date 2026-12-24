@@ -65,3 +65,14 @@ def test_a_failed_answer_says_what_failed_and_the_next_instruction_still_works(m
 
     assert code == 0
     assert "out of memory" in screen and "LEFT" in screen
+
+
+def test_each_answer_is_explained_in_words_and_drawn_or_said_to_be_unreadable(monkeypatch):
+    def answers(mode, adapter):
+        return lambda instruction: ({"good": "MOVE RIGHT", "bad": "MOVE 3"}[instruction], 0.5)
+
+    code, screen = run(monkeypatch, ["good", "bad", "exit"], ["--mode", "adapted"], answers)
+
+    assert code == 0
+    assert "Move forward one square, then turn right." in screen and "▶" in screen
+    assert "not a valid robot program" in screen
