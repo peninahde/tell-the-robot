@@ -1,6 +1,6 @@
 [
   {
-    "instruction": "fwd 1, back 2",
+    "instruction": "up 1, back 2",
     "program": "MOVE BACK BACK",
     "category": "simple",
     "request": ""
@@ -55,7 +55,7 @@
   },
   {
     "instruction": "rectangle 6 by 2 then turn around",
-    "program": "REPEAT 2 { REPEAT 6 { MOVE } RIGHT RIGHT REPEAT 2 { MOVE } RIGHT RIGHT } LEFT LEFT",
+    "program": "REPEAT 2 { REPEAT 6 { MOVE } RIGHT REPEAT 2 { MOVE } RIGHT } LEFT LEFT",
     "category": "repeat",
     "request": ""
   },
@@ -108,7 +108,7 @@
     "request": ""
   },
   {
-    "instruction": "if wall ahead turn left twice else move",
+    "instruction": "if wall ahead turn left twice else up 1",
     "program": "IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE }",
     "category": "if",
     "request": ""
@@ -120,7 +120,7 @@
     "request": ""
   },
   {
-    "instruction": "repeat 4, if wall ahead turn around else go fwd 2",
+    "instruction": "repeat 4, if wall ahead turn around else up 2",
     "program": "REPEAT 4 { IF WALL_AHEAD { LEFT LEFT } ELSE { MOVE MOVE } }",
     "category": "combined",
     "request": ""
@@ -133,7 +133,7 @@
   },
   {
     "instruction": "do 5, if wall right go back else go left then fwd",
-    "program": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE } }",
+    "program": "REPEAT 5 { IF WALL_RIGHT { BACK } ELSE { LEFT MOVE MOVE } }",
     "category": "combined",
     "request": ""
   },

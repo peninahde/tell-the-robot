@@ -31,13 +31,13 @@
   },
   {
     "instruction": "fwd 2, then a rectangle 3 by 4, then back 3",
-    "program": "MOVE MOVE REPEAT 2 { REPEAT 3 { MOVE } RIGHT RIGHT REPEAT 4 { MOVE } RIGHT RIGHT } BACK BACK BACK",
+    "program": "MOVE MOVE REPEAT 2 { REPEAT 3 { MOVE } RIGHT REPEAT 4 { MOVE } RIGHT } BACK BACK BACK",
     "category": "repeat",
     "request": ""
   },
   {
     "instruction": "make a U shape 3 wide 3 deep",
-    "program": "REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE }",
+    "program": "REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 3 { MOVE }",
     "category": "repeat",
     "request": ""
   },
@@ -102,7 +102,7 @@
     "request": ""
   },
   {
-    "instruction": "do 8 times, if wall ahead back up else move fwd",
+    "instruction": "do 8 times, if wall ahead back up else move up",
     "program": "REPEAT 8 { IF WALL_AHEAD { BACK } ELSE { MOVE } }",
     "category": "combined",
     "request": ""
@@ -115,7 +115,7 @@
   },
   {
     "instruction": "do 10 times, if no wall left go left else if no wall right go right else move",
-    "program": "REPEAT 10 { IF NOT WALL_LEFT { LEFT } ELSE { IF NOT WALL_RIGHT { RIGHT } ELSE { MOVE } } }",
+    "program": "REPEAT 10 { IF NOT WALL_LEFT { LEFT MOVE } ELSE { IF NOT WALL_RIGHT { RIGHT MOVE } ELSE { MOVE } } }",
     "category": "combined",
     "request": ""
   },
