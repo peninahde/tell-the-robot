@@ -11,3 +11,13 @@ Made by hand review on 2026-12-24, before any model was run on these sets.
 - test 19 `if wall ahead turn left twice else move`: instruction `if wall ahead turn left twice else move` -> `if wall ahead turn left twice else up 1`
 - test 21 `repeat 4, if wall ahead turn around else go fwd 2`: instruction `repeat 4, if wall ahead turn around else go fwd 2` -> `repeat 4, if wall ahead turn around else up 2`
 - validation 18 `do 8 times, if wall ahead back up else move fwd`: instruction `do 8 times, if wall ahead back up else move fwd` -> `do 8 times, if wall ahead back up else move up`
+
+## Impossible items too close to other examples (2026-12-24)
+
+The overlap check compares request names exactly and missed these. Changed before any model was run on these sets.
+
+- data/v2/test.json `hop forward 4` (hop) -> `sing a song` (sing)
+- data/v2/test.json `jump over that wall` (jump) -> `paint the floor red` (paint)
+- data/v2/test.json `skip ahead 3` (skip) -> `take a pic` (take a picture)
+- data/v2/validation.json `zigzag forward 5` (zigzag) -> `send me an email` (send an email)
+- data/v2/validation.json `crawl under the table` (crawl) -> `tell me a joke` (tell a joke)

@@ -150,16 +150,16 @@
     "request": ""
   },
   {
-    "instruction": "hop forward 4",
+    "instruction": "sing a song",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "hop"
+    "request": "sing"
   },
   {
-    "instruction": "jump over that wall",
+    "instruction": "paint the floor red",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "jump"
+    "request": "paint"
   },
   {
     "instruction": "float forward 2",
@@ -174,9 +174,9 @@
     "request": "dive"
   },
   {
-    "instruction": "skip ahead 3",
+    "instruction": "take a pic",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "skip"
+    "request": "take a picture"
   }
 ]

@@ -120,10 +120,10 @@
     "request": ""
   },
   {
-    "instruction": "zigzag forward 5",
+    "instruction": "send me an email",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "zigzag"
+    "request": "send an email"
   },
   {
     "instruction": "climb up the stairs",
@@ -132,10 +132,10 @@
     "request": "climb"
   },
   {
-    "instruction": "crawl under the table",
+    "instruction": "tell me a joke",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "crawl"
+    "request": "tell a joke"
   },
   {
     "instruction": "backflip forward",

@@ -240,10 +240,10 @@
     "request": ""
   },
   {
-    "instruction": "Grab that box and carry it over to the corner of the room.",
+    "instruction": "Set a timer for five minutes.",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "carry an object"
+    "request": "set a timer"
   },
   {
     "instruction": "Teleport to the square on the other side of the grid.",
@@ -252,10 +252,10 @@
     "request": "teleport"
   },
   {
-    "instruction": "Collect all the scattered coins and put them in a bag.",
+    "instruction": "Charge your battery before you go.",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "collect objects into a bag"
+    "request": "charge battery"
   },
   {
     "instruction": "Sweep the dust into a pile in the corner.",
@@ -276,15 +276,15 @@
     "request": "stack objects"
   },
   {
-    "instruction": "Take a couple of apples from the basket.",
+    "instruction": "Dig a hole in the middle of the floor.",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "take a couple of objects"
+    "request": "dig a hole"
   },
   {
-    "instruction": "Listen for a bell and move forward when you hear it ring.",
+    "instruction": "Water the plants by the window.",
     "program": "IMPOSSIBLE",
     "category": "impossible",
-    "request": "hear sound"
+    "request": "water plants"
   }
 ]

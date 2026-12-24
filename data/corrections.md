@@ -67,3 +67,12 @@ Made after generation and before any model was scored. Indexes start at 0.
 - instruction before: Eight times, walk until WALL_AHEAD, then back up one square, then turn right.
 - instruction after: Eight times: walk until you reach a wall, back up one square, then turn right.
 - program (unchanged): REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK RIGHT }
+
+## Impossible items too close to other examples (2026-12-24)
+
+The overlap check compares request names exactly and missed these. Changed after the first test run, so the comparison was run again.
+
+- data/test.json `Grab that box and carry it over to the corner of the room.` (carry an object) -> `Set a timer for five minutes.` (set a timer)
+- data/test.json `Listen for a bell and move forward when you hear it ring.` (hear sound) -> `Water the plants by the window.` (water plants)
+- data/test.json `Collect all the scattered coins and put them in a bag.` (collect objects into a bag) -> `Charge your battery before you go.` (charge battery)
+- data/test.json `Take a couple of apples from the basket.` (take a couple of objects) -> `Dig a hole in the middle of the floor.` (dig a hole)
