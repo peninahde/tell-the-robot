@@ -22,8 +22,9 @@ class _RunIdFilter(logging.Filter):
         return True
 
 
-def setup_logging(log_file: Path = DEFAULT_LOG_FILE, level: int = logging.INFO) -> str:
-    """Send this package's logs to the screen and to `log_file`. Returns the new run ID."""
+def setup_logging(log_file: Path = DEFAULT_LOG_FILE, level: int = logging.INFO,
+                  to_screen: bool = True) -> str:
+    """Send this package's logs to `log_file` and usually the screen. Returns the new run ID."""
     run_id = uuid.uuid4().hex[:8]
     log_file.parent.mkdir(parents=True, exist_ok=True)
 
@@ -33,7 +34,10 @@ def setup_logging(log_file: Path = DEFAULT_LOG_FILE, level: int = logging.INFO) 
         logger.removeHandler(old_handler)
         old_handler.close()
 
-    for handler in (logging.StreamHandler(), logging.FileHandler(log_file, encoding="utf-8")):
+    handlers = [logging.FileHandler(log_file, encoding="utf-8")]
+    if to_screen:
+        handlers.append(logging.StreamHandler())
+    for handler in handlers:
         handler.setFormatter(logging.Formatter(LOG_FORMAT))
         handler.addFilter(_RunIdFilter(run_id))
         logger.addHandler(handler)

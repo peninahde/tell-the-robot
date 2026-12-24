@@ -5,9 +5,13 @@ description = "A small model fine-tuned to turn English instructions into progra
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "peft>=0.22.0",
+    "rich>=15.0.0",
     "torch>=2.16.0",
     "transformers>=5.27.1",
 ]
+
+[project.scripts]
+tell-the-robot = "tell_the_robot.cli:main"
 
 [dependency-groups]
 dev = [
