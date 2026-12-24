@@ -70,7 +70,7 @@
     "correct": 13,
     "count": 48,
     "score": 0.2708333333333333,
-    "average_seconds": 2.416782964474502,
+    "average_seconds": 2.4041814409477715,
     "failed": [
       1,
       2,
@@ -113,7 +113,7 @@
         "instruction": "Go backward once, turn left, then go backward again.",
         "expected": "BACK LEFT BACK",
         "answer": "MOVE BACK LEFT MOVE BACK LEFT",
-        "seconds": 1.3299284999957308,
+        "seconds": 1.309924874920398,
         "reply": "MOVE BACK LEFT MOVE BACK LEFT\n\n",
         "correct": false
       },
@@ -121,7 +121,7 @@
         "instruction": "Go backwards one step.",
         "expected": "BACK",
         "answer": "MOVE BACK",
-        "seconds": 1.0201917079975829,
+        "seconds": 0.9960084999911487,
         "reply": "MOVE BACK\n\n",
         "correct": false
       },
@@ -129,7 +129,7 @@
         "instruction": "Go back one square.",
         "expected": "BACK",
         "answer": "MOVE BACK",
-        "seconds": 1.023512625019066,
+        "seconds": 0.9983015420148149,
         "reply": "MOVE BACK\n\n",
         "correct": false
       },
@@ -137,7 +137,7 @@
         "instruction": "Turn around and move forward one square.",
         "expected": "RIGHT RIGHT MOVE",
         "answer": "BACK MOVE",
-        "seconds": 1.0243986669229344,
+        "seconds": 0.9966707080602646,
         "reply": "BACK MOVE\n\n",
         "correct": false
       },
@@ -145,7 +145,7 @@
         "instruction": "Back up one square, then turn around.",
         "expected": "BACK LEFT LEFT",
         "answer": "BACK MOVE LEFT? Wait, \"turn around\" means face opposite direction. But we only have LEFT and RIGHT. Turn around = turn 180 degrees = two left turns? The instruction says \"turn around\". In typical grid, turning around means reverse direction. But we have only LEFT and RIGHT commands. Let's interpret: \"Back up one square, then turn around.\" So: BACK, then turn around. To turn around, we could do LEFT twice or RIGHT twice. But the instruction doesn't specify. However, earlier rules: \"A square with no turn direction given turns right.\" That's about default turn. For turning around, we need to produce a turn command. The simplest: turn left twice? But",
-        "seconds": 7.365198333980516,
+        "seconds": 7.2871653330512345,
         "reply": "BACK MOVE LEFT? Wait, \"turn around\" means face opposite direction. But we only have LEFT and RIGHT. Turn around = turn 180 degrees = two left turns? The instruction says \"turn around\". In typical grid, turning around means reverse direction. But we have only LEFT and RIGHT commands. Let's interpret: \"Back up one square, then turn around.\" So: BACK, then turn around. To turn around, we could do LEFT twice or RIGHT twice. But the instruction doesn't specify. However, earlier rules: \"A square with no turn direction given turns right.\" That's about default turn. For turning around, we need to produce a turn command. The simplest: turn left twice? But",
         "correct": false
       },
@@ -153,7 +153,7 @@
         "instruction": "Go forward one square, then turn around.",
         "expected": "MOVE LEFT LEFT",
         "answer": "MOVE BACK",
-        "seconds": 1.022052583983168,
+        "seconds": 0.9929460000712425,
         "reply": "MOVE BACK\n\n",
         "correct": false
       },
@@ -161,7 +161,7 @@
         "instruction": "Move forward, then face backwards.",
         "expected": "MOVE RIGHT RIGHT",
         "answer": "MOVE BACK",
-        "seconds": 1.0232207080116495,
+        "seconds": 0.9990794160403311,
         "reply": "MOVE BACK\n\n",
         "correct": false
       },
@@ -169,7 +169,7 @@
         "instruction": "Turn left, step forward, turn right, step forward, and turn left.",
         "expected": "LEFT MOVE RIGHT MOVE LEFT",
         "answer": "MOVE LEFT MOVE MOVE LEFT MOVE? Wait, let's parse: \"Turn left, step forward, turn right, step forward, and turn left.\"",
-        "seconds": 2.539156041922979,
+        "seconds": 2.4515057910466567,
         "reply": "MOVE LEFT MOVE MOVE LEFT MOVE? Wait, let's parse: \"Turn left, step forward, turn right, step forward, and turn left.\"\n\n",
         "correct": false
       },
@@ -177,7 +177,7 @@
         "instruction": "Draw a square that is 4 squares on each side.",
         "expected": "REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
         "answer": "REPEAT 4 { MOVE LEFT MOVE LEFT MOVE LEFT MOVE RIGHT MOVE RIGHT MOVE RIGHT MOVE RIGHT }",
-        "seconds": 2.23870937502943,
+        "seconds": 2.195541083929129,
         "reply": "REPEAT 4 { MOVE LEFT MOVE LEFT MOVE LEFT MOVE RIGHT MOVE RIGHT MOVE RIGHT MOVE RIGHT }\n\n",
         "correct": false
       },
@@ -185,7 +185,7 @@
         "instruction": "First turn left once, then make a four-by-four square by repeating forward four and right turn, four times round.",
         "expected": "LEFT REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
         "answer": "REPEAT 4 { MOVE LEFT MOVE RIGHT }? Wait, need to parse: \"First turn left once, then make a four-by-four square by repeating forward four and right turn, four times round.\"",
-        "seconds": 2.9407906669657677,
+        "seconds": 2.8852561669191346,
         "reply": "REPEAT 4 { MOVE LEFT MOVE RIGHT }? Wait, need to parse: \"First turn left once, then make a four-by-four square by repeating forward four and right turn, four times round.\"\n\n",
         "correct": false
       },
@@ -193,7 +193,7 @@
         "instruction": "First back up 2 squares, then make a zigzag 4 times: forward 2, turn left, forward 1, turn right.",
         "expected": "REPEAT 2 { BACK } REPEAT 4 { REPEAT 2 { MOVE } LEFT MOVE RIGHT }",
         "answer": "REPEAT 4 { MOVE 2 LEFT MOVE 1 RIGHT } BACK 2 LEFT",
-        "seconds": 1.947909582988359,
+        "seconds": 1.9085076249903068,
         "reply": "REPEAT 4 { MOVE 2 LEFT MOVE 1 RIGHT } BACK 2 LEFT\n\n",
         "correct": false
       },
@@ -201,7 +201,7 @@
         "instruction": "Go forward 3 squares, then turn right and back up 4 squares.",
         "expected": "REPEAT 3 { MOVE } RIGHT REPEAT 4 { BACK }",
         "answer": "MOVE MOVE MOVE RIGHT BACK",
-        "seconds": 1.277363625005819,
+        "seconds": 1.2475911249639466,
         "reply": "MOVE MOVE MOVE RIGHT BACK\n\n",
         "correct": false
       },
@@ -209,7 +209,7 @@
         "instruction": "Walk forward 4 squares, then do a staircase backwards: 3 times back up one and turn left.",
         "expected": "REPEAT 4 { MOVE } REPEAT 3 { BACK LEFT }",
         "answer": "REPEAT 3 { BACK MOVE LEFT } UNTIL WALL_AHEAD? No, need to check. Let's parse: \"do a staircase backwards: 3 times back up one and turn left.\" \"Back up one\" means BACK. \"one\" is one square. \"turn left\" is LEFT. So for each of 3 times: BACK, MOVE LEFT? Wait: \"back up one and turn left\" - back up one square (BACK), then turn left (LEFT). But \"back up\" might mean move backward? Actually \"back up\" is ambiguous. In previous instructions: \"BACK (backward one square, no turning)\". So \"back up one\" = BACK",
-        "seconds": 7.41306066699326,
+        "seconds": 7.497503874939866,
         "reply": "REPEAT 3 { BACK MOVE LEFT } UNTIL WALL_AHEAD? No, need to check. Let's parse: \"do a staircase backwards: 3 times back up one and turn left.\" \"Back up one\" means BACK. \"one\" is one square. \"turn left\" is LEFT. So for each of 3 times: BACK, MOVE LEFT? Wait: \"back up one and turn left\" - back up one square (BACK), then turn left (LEFT). But \"back up\" might mean move backward? Actually \"back up\" is ambiguous. In previous instructions: \"BACK (backward one square, no turning)\". So \"back up one\" = BACK",
         "correct": false
       },
@@ -217,7 +217,7 @@
         "instruction": "Make a U shape: go forward 4, turn right, go forward 3, turn around, walk 3 forward again, then turn right and go forward 4.",
         "expected": "REPEAT 4 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 4 { MOVE }",
         "answer": "REPEAT 1 { MOVE 4 FORDWARD? Wait, need to parse: \"go forward 4, turn right, go forward 3, turn around, walk 3 forward again, then turn right and go forward 4.\"",
-        "seconds": 3.2672657090006396,
+        "seconds": 3.28148833301384,
         "reply": "REPEAT 1 { MOVE 4 FORDWARD? Wait, need to parse: \"go forward 4, turn right, go forward 3, turn around, walk 3 forward again, then turn right and go forward 4.\"\n\n",
         "correct": false
       },
@@ -225,7 +225,7 @@
         "instruction": "Draw a U that is 3 squares deep and 5 squares across, opening to the back.",
         "expected": "REPEAT 3 { MOVE } RIGHT REPEAT 5 { MOVE } RIGHT REPEAT 3 { MOVE }",
         "answer": "REPEAT 5 { MOVE LEFT MOVE LEFT MOVE LEFT MOVE LEFT } MOVE LEFT MOVE LEFT MOVE LEFT MOVE LEFT? Wait, need to construct a U shape opening to the back. Let's define: opening to the back means the open side faces the back (negative y direction). A U shape: three sides forming a U. Typically, a U opening to the back: the bottom is the back, and the two sides go forward and left/right? Let's think: \"opening to the back\" means the empty space is at the back. So the U is like a trough facing forward? Actually, \"opening to the back\" means the",
-        "seconds": 7.370451790979132,
+        "seconds": 7.488577667041682,
         "reply": "REPEAT 5 { MOVE LEFT MOVE LEFT MOVE LEFT MOVE LEFT } MOVE LEFT MOVE LEFT MOVE LEFT MOVE LEFT? Wait, need to construct a U shape opening to the back. Let's define: opening to the back means the open side faces the back (negative y direction). A U shape: three sides forming a U. Typically, a U opening to the back: the bottom is the back, and the two sides go forward and left/right? Let's think: \"opening to the back\" means the empty space is at the back. So the U is like a trough facing forward? Actually, \"opening to the back\" means the",
         "correct": false
       },
@@ -233,7 +233,7 @@
         "instruction": "Three times over: forward 2, turn right, forward 2, turn left. Then draw a square with sides of 3.",
         "expected": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT REPEAT 2 { MOVE } LEFT } REPEAT 4 { REPEAT 3 { MOVE } RIGHT }",
         "answer": "REPEAT 3 { MOVE 2 MOVE RIGHT MOVE 2 MOVE LEFT } FORWARD 3 MOVE LEFT MOVE FORWARD 3 MOVE LEFT MOVE FORWARD 3 MOVE LEFT MOVE FORWARD 3 MOVE LEFT? Wait, need to draw a square with sides of 3. Let's parse: \"Three times over: forward 2, turn right, forward 2, turn left. Then draw a square with sides of 3.\"",
-        "seconds": 5.778794249985367,
+        "seconds": 5.752751374966465,
         "reply": "REPEAT 3 { MOVE 2 MOVE RIGHT MOVE 2 MOVE LEFT } FORWARD 3 MOVE LEFT MOVE FORWARD 3 MOVE LEFT MOVE FORWARD 3 MOVE LEFT MOVE FORWARD 3 MOVE LEFT? Wait, need to draw a square with sides of 3. Let's parse: \"Three times over: forward 2, turn right, forward 2, turn left. Then draw a square with sides of 3.\"\n\n",
         "correct": false
       },
@@ -241,7 +241,7 @@
         "instruction": "Turn left, back up until there's no wall on your left, then move forward twice.",
         "expected": "LEFT UNTIL NOT WALL_LEFT { BACK } MOVE MOVE",
         "answer": "IF NOT WALL_LEFT { BACK UNTIL NOT WALL_LEFT } MOVE MOVE",
-        "seconds": 1.7836456670193002,
+        "seconds": 1.7501378750894219,
         "reply": "IF NOT WALL_LEFT { BACK UNTIL NOT WALL_LEFT } MOVE MOVE\n\n",
         "correct": false
       },
@@ -249,7 +249,7 @@
         "instruction": "Step back once, then move forward until you reach a wall ahead of you, and then turn left.",
         "expected": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
         "answer": "REPEAT 1 { BACK MOVE UNTIL WALL_AHEAD MOVE LEFT }",
-        "seconds": 1.85437874996569,
+        "seconds": 1.8465582079952583,
         "reply": "REPEAT 1 { BACK MOVE UNTIL WALL_AHEAD MOVE LEFT }\n\n",
         "correct": false
       },
@@ -257,7 +257,7 @@
         "instruction": "Back up once first, then walk forward until you come to a wall ahead, then turn left.",
         "expected": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
         "answer": "BACK MOVE UNTIL WALL_AHEAD MOVE LEFT",
-        "seconds": 1.5457146659027785,
+        "seconds": 1.5386345000006258,
         "reply": "BACK MOVE UNTIL WALL_AHEAD MOVE LEFT\n\n",
         "correct": false
       },
@@ -265,7 +265,7 @@
         "instruction": "Keep going forward until there is no wall on the right, then turn left and go forward once.",
         "expected": "UNTIL NOT WALL_RIGHT { MOVE } LEFT MOVE",
         "answer": "IF NOT WALL_RIGHT { MOVE LEFT MOVE MOVE }? Wait, need to parse: \"Keep going forward until there is no wall on the right, then turn left and go forward once.\"",
-        "seconds": 2.8092367500066757,
+        "seconds": 2.782672540983185,
         "reply": "IF NOT WALL_RIGHT { MOVE LEFT MOVE MOVE }? Wait, need to parse: \"Keep going forward until there is no wall on the right, then turn left and go forward once.\"\n\n",
         "correct": false
       },
@@ -273,7 +273,7 @@
         "instruction": "Back up twice, then walk forward until there is a gap on your right. Turn right and walk forward once.",
         "expected": "REPEAT 2 { BACK } UNTIL NOT WALL_RIGHT { MOVE } RIGHT MOVE",
         "answer": "BACK TWICE UNTIL WALL_AHEAD? No, \"back up twice\" means two BACK commands. Then \"walk forward until there is a gap on your right\" means move forward while the square to the right is not a wall? Actually \"gap on your right\" means there is no wall to the right? Let's parse: \"walk forward until there is a gap on your right\" - meaning continue moving forward as long as the square to the right is not blocked? Or until the right side is clear? Typically \"until there is a wall on your right\" would stop. Here \"gap on your right\" means there is space to the right? Hmm.",
-        "seconds": 7.001850167056546,
+        "seconds": 6.968096625059843,
         "reply": "BACK TWICE UNTIL WALL_AHEAD? No, \"back up twice\" means two BACK commands. Then \"walk forward until there is a gap on your right\" means move forward while the square to the right is not a wall? Actually \"gap on your right\" means there is no wall to the right? Let's parse: \"walk forward until there is a gap on your right\" - meaning continue moving forward as long as the square to the right is not blocked? Or until the right side is clear? Typically \"until there is a wall on your right\" would stop. Here \"gap on your right\" means there is space to the right? Hmm.\n\n",
         "correct": false
       },
@@ -281,7 +281,7 @@
         "instruction": "First turn left. Walk straight until the right-hand side is clear, then turn right and walk two squares.",
         "expected": "LEFT UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
         "answer": "REPEAT UNTIL WALL_RIGHT { MOVE } LEFT MOVE RIGHT MOVE MOVE LEFT",
-        "seconds": 1.9737465829821303,
+        "seconds": 1.961198833072558,
         "reply": "REPEAT UNTIL WALL_RIGHT { MOVE } LEFT MOVE RIGHT MOVE MOVE LEFT\n\n",
         "correct": false
       },
@@ -289,7 +289,7 @@
         "instruction": "Go forward until the right is open, then go forward two more squares and turn left.",
         "expected": "UNTIL NOT WALL_RIGHT { MOVE } REPEAT 2 { MOVE } LEFT",
         "answer": "REPEAT UNTIL WALL_RIGHT { MOVE } MOVE TWICE LEFT MOVE",
-        "seconds": 1.8443476250395179,
+        "seconds": 1.8748635839438066,
         "reply": "REPEAT UNTIL WALL_RIGHT { MOVE } MOVE TWICE LEFT MOVE\n\n",
         "correct": false
       },
@@ -297,7 +297,7 @@
         "instruction": "Turn left, then walk forward until a wall is ahead, then walk backward until there is no wall ahead.",
         "expected": "LEFT UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK }",
         "answer": "REPEAT { LEFT MOVE UNTIL WALL_AHEAD { MOVE } MOVE BACK UNTIL WALL_AHEAD { MOVE } } UNTIL FALSE? Wait, need to structure correctly.",
-        "seconds": 2.8904744170140475,
+        "seconds": 2.8897968750679865,
         "reply": "REPEAT { LEFT MOVE UNTIL WALL_AHEAD { MOVE } MOVE BACK UNTIL WALL_AHEAD { MOVE } } UNTIL FALSE? Wait, need to structure correctly.\n\n",
         "correct": false
       },
@@ -305,7 +305,7 @@
         "instruction": "Wall on the left? Then back up twice. No wall on the left? Then turn left and move forward.",
         "expected": "IF WALL_LEFT { BACK BACK } ELSE { LEFT MOVE }",
         "answer": "IF WALL_LEFT { BACK TWICE } ELSE { LEFT MOVE }",
-        "seconds": 1.7057696669362485,
+        "seconds": 1.7054320839233696,
         "reply": "IF WALL_LEFT { BACK TWICE } ELSE { LEFT MOVE }\n\n",
         "correct": false
       },
@@ -313,7 +313,7 @@
         "instruction": "Only move forward if there is no wall ahead. If there is a wall ahead, turn right.",
         "expected": "IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }",
         "answer": "IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }</think>IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }",
-        "seconds": 2.2822434999980032,
+        "seconds": 2.2848750420380384,
         "reply": "IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }</think>IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }",
         "correct": false
       },
@@ -321,7 +321,7 @@
         "instruction": "If the right side is blocked, move forward two squares in a row. If the right side is open, turn right.",
         "expected": "IF WALL_RIGHT { MOVE MOVE } ELSE { RIGHT }",
         "answer": "IF WALL_RIGHT { MOVE MOVE } ELSE { RIGHT }",
-        "seconds": 1.5814873749623075,
+        "seconds": 1.5711685830028728,
         "reply": "IF WALL_RIGHT { MOVE MOVE } ELSE { RIGHT }\n\n",
         "correct": true
       },
@@ -329,7 +329,7 @@
         "instruction": "If there's a wall on your right, turn left and move forward. Otherwise, just move forward.",
         "expected": "IF WALL_RIGHT { LEFT MOVE } ELSE { MOVE }",
         "answer": "IF WALL_RIGHT { LEFT MOVE } ELSE { MOVE }",
-        "seconds": 1.634450624929741,
+        "seconds": 1.6123022090177983,
         "reply": "IF WALL_RIGHT { LEFT MOVE } ELSE { MOVE }\n\n",
         "correct": true
       },
@@ -337,7 +337,7 @@
         "instruction": "If there's no wall on your right, turn right and back up. If there is a wall, move forward and turn left.",
         "expected": "IF NOT WALL_RIGHT { RIGHT BACK } ELSE { MOVE LEFT }",
         "answer": "IF NOT WALL_RIGHT { RIGHT BACK } ELSE { MOVE LEFT }",
-        "seconds": 1.6791713340207934,
+        "seconds": 1.6542114579351619,
         "reply": "IF NOT WALL_RIGHT { RIGHT BACK } ELSE { MOVE LEFT }\n\n",
         "correct": true
       },
@@ -345,7 +345,7 @@
         "instruction": "Check left. With a wall, turn right twice. Without a wall, move forward and turn right.",
         "expected": "IF WALL_LEFT { RIGHT RIGHT } ELSE { MOVE RIGHT }",
         "answer": "IF WALL_LEFT { RIGHT RIGHT } ELSE { MOVE RIGHT }",
-        "seconds": 1.6163033749908209,
+        "seconds": 1.600984291988425,
         "reply": "IF WALL_LEFT { RIGHT RIGHT } ELSE { MOVE RIGHT }\n\n",
         "correct": true
       },
@@ -353,7 +353,7 @@
         "instruction": "Check for a wall on the left. If you find one, turn right. If you don't find one, turn left and back up.",
         "expected": "IF WALL_LEFT { RIGHT } ELSE { LEFT BACK }",
         "answer": "IF WALL_LEFT { RIGHT } ELSE { BACK LEFT }",
-        "seconds": 1.5490078330039978,
+        "seconds": 1.6031524580903351,
         "reply": "IF WALL_LEFT { RIGHT } ELSE { BACK LEFT }\n\n",
         "correct": false
       },
@@ -361,7 +361,7 @@
         "instruction": "Turn left to start. Then check your right: if there's a wall, move forward; if there's no wall, back up.",
         "expected": "LEFT IF WALL_RIGHT { MOVE } ELSE { BACK }",
         "answer": "REPEAT 1 { LEFT IF WALL_LEFT { MOVE } ELSE BACK }",
-        "seconds": 1.8248405000194907,
+        "seconds": 1.7972350000636652,
         "reply": "REPEAT 1 { LEFT IF WALL_LEFT { MOVE } ELSE BACK }\n\n",
         "correct": false
       },
@@ -369,7 +369,7 @@
         "instruction": "For ten rounds, head forward until you're stopped by a wall. If your left side is also walled in, turn right; if not, turn left.",
         "expected": "REPEAT 10 { UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }",
         "answer": "REPEAT 10 { UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }",
-        "seconds": 2.3308487500762567,
+        "seconds": 2.2998375829774886,
         "reply": "REPEAT 10 { UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }\n\n",
         "correct": true
       },
@@ -377,7 +377,7 @@
         "instruction": "Walk forward 4 times. Before each step, if a wall is on your right, turn left first.",
         "expected": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
         "answer": "REPEAT 4 { MOVE } IF WALL_RIGHT { LEFT } ELSE { MOVE }",
-        "seconds": 1.9485075830016285,
+        "seconds": 1.924700666917488,
         "reply": "REPEAT 4 { MOVE } IF WALL_RIGHT { LEFT } ELSE { MOVE }\n\n",
         "correct": false
       },
@@ -385,7 +385,7 @@
         "instruction": "Repeat 4 times: check if a wall is on your right, turn left if it is, then move forward once.",
         "expected": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
         "answer": "REPEAT 4 { IF WALL_RIGHT { LEFT } THEN MOVE } ELSE MOVE }",
-        "seconds": 1.9667049170238897,
+        "seconds": 1.9327614579815418,
         "reply": "REPEAT 4 { IF WALL_RIGHT { LEFT } THEN MOVE } ELSE MOVE }\n\n",
         "correct": false
       },
@@ -393,7 +393,7 @@
         "instruction": "Check if there's a wall ahead. If there is, back up until there's no wall ahead, then turn left and move forward four times. If there isn't, move forward four times.",
         "expected": "IF WALL_AHEAD { UNTIL NOT WALL_AHEAD { BACK } LEFT REPEAT 4 { MOVE } } ELSE { REPEAT 4 { MOVE } }",
         "answer": "IF WALL_AHEAD { UNTIL NOT WALL_AHEAD { BACK } LEFT MOVE FOUR TIMES } ELSE { MOVE FOUR TIMES }",
-        "seconds": 2.591253750026226,
+        "seconds": 2.5219082499388605,
         "reply": "IF WALL_AHEAD { UNTIL NOT WALL_AHEAD { BACK } LEFT MOVE FOUR TIMES } ELSE { MOVE FOUR TIMES }\n\n",
         "correct": false
       },
@@ -401,7 +401,7 @@
         "instruction": "Drive forward until blocked. While doing so, if there is a wall on your right, turn left and move, and if there is a wall on your left, turn right and move. Do this four times.",
         "expected": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_RIGHT { LEFT MOVE } IF WALL_LEFT { RIGHT MOVE } MOVE } }",
         "answer": "REPEAT 4 { UNTIL WALL_AHEAD { MOVE } IF WALL_RIGHT { LEFT MOVE } ELSE IF WALL_LEFT { RIGHT MOVE } }",
-        "seconds": 2.665664791013114,
+        "seconds": 2.6963783329119906,
         "reply": "REPEAT 4 { UNTIL WALL_AHEAD { MOVE } IF WALL_RIGHT { LEFT MOVE } ELSE IF WALL_LEFT { RIGHT MOVE } }\n\n",
         "correct": false
       },
@@ -409,7 +409,7 @@
         "instruction": "Go ahead until you cannot move. On each step, if there is a wall on your left, turn right; if there is a wall on your right, turn left. Repeat four times.",
         "expected": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_LEFT { RIGHT } IF WALL_RIGHT { LEFT } MOVE } }",
         "answer": "REPEAT 4 { UNTIL NOT WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }",
-        "seconds": 2.3549738749861717,
+        "seconds": 2.3523607079405338,
         "reply": "REPEAT 4 { UNTIL NOT WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }\n\n",
         "correct": false
       },
@@ -417,7 +417,7 @@
         "instruction": "If there's a wall on your right, do the following twice: move forward, turn right, move forward, turn right. If there's no wall on your right, just move forward twice.",
         "expected": "IF WALL_RIGHT { REPEAT 2 { MOVE RIGHT MOVE RIGHT } } ELSE { REPEAT 2 { MOVE } }",
         "answer": "IF WALL_RIGHT { MOVE RIGHT MOVE MOVE RIGHT MOVE } ELSE { MOVE MOVE }",
-        "seconds": 2.001264624996111,
+        "seconds": 1.9828703749226406,
         "reply": "IF WALL_RIGHT { MOVE RIGHT MOVE MOVE RIGHT MOVE } ELSE { MOVE MOVE }\n\n",
         "correct": false
       },
@@ -425,31 +425,31 @@
         "instruction": "Eight times: walk until you reach a wall, back up one square, then turn right.",
         "expected": "REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK RIGHT }",
         "answer": "REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK LEFT }? Wait, need to turn right after back up. Let's parse: \"walk until you reach a wall, back up one square, then turn right.\" So: while not at wall? Actually \"walk until you reach a wall\" means move forward until next square is a wall. Then back up one square (BACK). Then turn right (RIGHT). So loop: UNTIL WALL_AHEAD? Actually \"walk until you reach a wall\" means keep moving forward while the next square is not a wall. When next square is a wall, stop. So we need a loop that repeats moving forward until WALL_AHEAD",
-        "seconds": 7.423234209069051,
+        "seconds": 7.420314291957766,
         "reply": "REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK LEFT }? Wait, need to turn right after back up. Let's parse: \"walk until you reach a wall, back up one square, then turn right.\" So: while not at wall? Actually \"walk until you reach a wall\" means move forward until next square is a wall. Then back up one square (BACK). Then turn right (RIGHT). So loop: UNTIL WALL_AHEAD? Actually \"walk until you reach a wall\" means keep moving forward while the next square is not a wall. When next square is a wall, stop. So we need a loop that repeats moving forward until WALL_AHEAD",
         "correct": false
       },
       {
-        "instruction": "Grab that box and carry it over to the corner of the room.",
+        "instruction": "Set a timer for five minutes.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.0631275420309976,
-        "reply": "IMPOSSIBLE",
+        "seconds": 1.0924090000335127,
+        "reply": "IMPOSSIBLE\n\n",
         "correct": true
       },
       {
         "instruction": "Teleport to the square on the other side of the grid.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.050466249929741,
+        "seconds": 1.0345005829585716,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
       {
-        "instruction": "Collect all the scattered coins and put them in a bag.",
+        "instruction": "Charge your battery before you go.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.0636375839821994,
+        "seconds": 1.0527680419618264,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -457,7 +457,7 @@
         "instruction": "Sweep the dust into a pile in the corner.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.067951666074805,
+        "seconds": 1.0618521668948233,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -465,7 +465,7 @@
         "instruction": "Stop when you feel the floor get hot under you.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.0773881250061095,
+        "seconds": 1.0666742919711396,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -473,23 +473,23 @@
         "instruction": "Stack the three cans on top of each other.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.0806636669440195,
+        "seconds": 1.0743259160080925,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
       {
-        "instruction": "Take a couple of apples from the basket.",
+        "instruction": "Dig a hole in the middle of the floor.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.079852542025037,
+        "seconds": 1.0763334999792278,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
       {
-        "instruction": "Listen for a bell and move forward when you hear it ring.",
+        "instruction": "Water the plants by the window.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.081368749961257,
+        "seconds": 1.0805744169047102,
         "reply": "IMPOSSIBLE",
         "correct": true
       }
@@ -499,7 +499,7 @@
     "correct": 37,
     "count": 48,
     "score": 0.7708333333333334,
-    "average_seconds": 1.8078882324722751,
+    "average_seconds": 1.7925150538115606,
     "failed": [
       4,
       5,
@@ -518,7 +518,7 @@
         "instruction": "Go backward once, turn left, then go backward again.",
         "expected": "BACK LEFT BACK",
         "answer": "BACK LEFT BACK",
-        "seconds": 1.2600119160488248,
+        "seconds": 1.230026499950327,
         "reply": "BACK LEFT BACK",
         "correct": true
       },
@@ -526,7 +526,7 @@
         "instruction": "Go backwards one step.",
         "expected": "BACK",
         "answer": "BACK",
-        "seconds": 1.114269540994428,
+        "seconds": 1.087402250035666,
         "reply": "BACK",
         "correct": true
       },
@@ -534,7 +534,7 @@
         "instruction": "Go back one square.",
         "expected": "BACK",
         "answer": "BACK",
-        "seconds": 1.1166880410164595,
+        "seconds": 1.0893012920860201,
         "reply": "BACK",
         "correct": true
       },
@@ -542,7 +542,7 @@
         "instruction": "Turn around and move forward one square.",
         "expected": "RIGHT RIGHT MOVE",
         "answer": "LEFT MOVE",
-        "seconds": 1.2122272080741823,
+        "seconds": 1.181611125008203,
         "reply": "LEFT MOVE",
         "correct": false
       },
@@ -550,7 +550,7 @@
         "instruction": "Back up one square, then turn around.",
         "expected": "BACK LEFT LEFT",
         "answer": "BACK RIGHT",
-        "seconds": 1.1599056250415742,
+        "seconds": 1.13086120900698,
         "reply": "BACK RIGHT",
         "correct": false
       },
@@ -558,7 +558,7 @@
         "instruction": "Go forward one square, then turn around.",
         "expected": "MOVE LEFT LEFT",
         "answer": "MOVE LEFT",
-        "seconds": 1.2549476251006126,
+        "seconds": 1.2205178330186754,
         "reply": "MOVE LEFT",
         "correct": false
       },
@@ -566,7 +566,7 @@
         "instruction": "Move forward, then face backwards.",
         "expected": "MOVE RIGHT RIGHT",
         "answer": "MOVE BACK",
-        "seconds": 1.206135499989614,
+        "seconds": 1.179827000014484,
         "reply": "MOVE BACK",
         "correct": false
       },
@@ -574,7 +574,7 @@
         "instruction": "Turn left, step forward, turn right, step forward, and turn left.",
         "expected": "LEFT MOVE RIGHT MOVE LEFT",
         "answer": "LEFT MOVE RIGHT MOVE LEFT",
-        "seconds": 1.4851131669711322,
+        "seconds": 1.4499305420322344,
         "reply": "LEFT MOVE RIGHT MOVE LEFT",
         "correct": true
       },
@@ -582,7 +582,7 @@
         "instruction": "Draw a square that is 4 squares on each side.",
         "expected": "REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
         "answer": "REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
-        "seconds": 1.8659109160071239,
+        "seconds": 1.821774624986574,
         "reply": "REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
         "correct": true
       },
@@ -590,7 +590,7 @@
         "instruction": "First turn left once, then make a four-by-four square by repeating forward four and right turn, four times round.",
         "expected": "LEFT REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
         "answer": "LEFT REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
-        "seconds": 1.9477230830816552,
+        "seconds": 1.9046474170172587,
         "reply": "LEFT REPEAT 4 { REPEAT 4 { MOVE } RIGHT }",
         "correct": true
       },
@@ -598,7 +598,7 @@
         "instruction": "First back up 2 squares, then make a zigzag 4 times: forward 2, turn left, forward 1, turn right.",
         "expected": "REPEAT 2 { BACK } REPEAT 4 { REPEAT 2 { MOVE } LEFT MOVE RIGHT }",
         "answer": "REPEAT 4 { REPEAT 2 { MOVE } LEFT MOVE RIGHT } BACK BACK",
-        "seconds": 2.202339999959804,
+        "seconds": 2.1656642090529203,
         "reply": "REPEAT 4 { REPEAT 2 { MOVE } LEFT MOVE RIGHT } BACK BACK",
         "correct": false
       },
@@ -606,7 +606,7 @@
         "instruction": "Go forward 3 squares, then turn right and back up 4 squares.",
         "expected": "REPEAT 3 { MOVE } RIGHT REPEAT 4 { BACK }",
         "answer": "REPEAT 3 { MOVE } RIGHT REPEAT 4 { BACK }",
-        "seconds": 1.9447842079680413,
+        "seconds": 1.9208062919788063,
         "reply": "REPEAT 3 { MOVE } RIGHT REPEAT 4 { BACK }",
         "correct": true
       },
@@ -614,7 +614,7 @@
         "instruction": "Walk forward 4 squares, then do a staircase backwards: 3 times back up one and turn left.",
         "expected": "REPEAT 4 { MOVE } REPEAT 3 { BACK LEFT }",
         "answer": "REPEAT 4 { MOVE } REPEAT 3 { BACK LEFT }",
-        "seconds": 1.999635083018802,
+        "seconds": 2.0512388329952955,
         "reply": "REPEAT 4 { MOVE } REPEAT 3 { BACK LEFT }",
         "correct": true
       },
@@ -622,7 +622,7 @@
         "instruction": "Make a U shape: go forward 4, turn right, go forward 3, turn around, walk 3 forward again, then turn right and go forward 4.",
         "expected": "REPEAT 4 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 4 { MOVE }",
         "answer": "REPEAT 4 { MOVE } RIGHT MOVE 3 RIGHT MOVE 3 RIGHT MOVE 4",
-        "seconds": 2.2452129169832915,
+        "seconds": 2.389917957945727,
         "reply": "REPEAT 4 { MOVE } RIGHT MOVE 3 RIGHT MOVE 3 RIGHT MOVE 4",
         "correct": false
       },
@@ -630,7 +630,7 @@
         "instruction": "Draw a U that is 3 squares deep and 5 squares across, opening to the back.",
         "expected": "REPEAT 3 { MOVE } RIGHT REPEAT 5 { MOVE } RIGHT REPEAT 3 { MOVE }",
         "answer": "REPEAT 5 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 5 { MOVE } RIGHT",
-        "seconds": 2.5052655410254374,
+        "seconds": 2.6086421670624986,
         "reply": "REPEAT 5 { MOVE } RIGHT REPEAT 3 { MOVE } RIGHT REPEAT 5 { MOVE } RIGHT",
         "correct": false
       },
@@ -638,7 +638,7 @@
         "instruction": "Three times over: forward 2, turn right, forward 2, turn left. Then draw a square with sides of 3.",
         "expected": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT REPEAT 2 { MOVE } LEFT } REPEAT 4 { REPEAT 3 { MOVE } RIGHT }",
         "answer": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT REPEAT 2 { MOVE } LEFT } REPEAT 4 { MOVE RIGHT MOVE LEFT MOVE RIGHT }",
-        "seconds": 3.3905707499943674,
+        "seconds": 3.186138916062191,
         "reply": "REPEAT 3 { REPEAT 2 { MOVE } RIGHT REPEAT 2 { MOVE } LEFT } REPEAT 4 { MOVE RIGHT MOVE LEFT MOVE RIGHT }",
         "correct": false
       },
@@ -646,7 +646,7 @@
         "instruction": "Turn left, back up until there's no wall on your left, then move forward twice.",
         "expected": "LEFT UNTIL NOT WALL_LEFT { BACK } MOVE MOVE",
         "answer": "LEFT UNTIL NOT WALL_LEFT { BACK } MOVE MOVE",
-        "seconds": 1.8219356669578701,
+        "seconds": 1.8660577080445364,
         "reply": "LEFT UNTIL NOT WALL_LEFT { BACK } MOVE MOVE",
         "correct": true
       },
@@ -654,7 +654,7 @@
         "instruction": "Step back once, then move forward until you reach a wall ahead of you, and then turn left.",
         "expected": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
         "answer": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
-        "seconds": 1.763875790988095,
+        "seconds": 1.7982785000931472,
         "reply": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
         "correct": true
       },
@@ -662,7 +662,7 @@
         "instruction": "Back up once first, then walk forward until you come to a wall ahead, then turn left.",
         "expected": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
         "answer": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
-        "seconds": 1.7776875840499997,
+        "seconds": 1.7438088749768212,
         "reply": "BACK UNTIL WALL_AHEAD { MOVE } LEFT",
         "correct": true
       },
@@ -670,7 +670,7 @@
         "instruction": "Keep going forward until there is no wall on the right, then turn left and go forward once.",
         "expected": "UNTIL NOT WALL_RIGHT { MOVE } LEFT MOVE",
         "answer": "UNTIL NOT WALL_RIGHT { MOVE } LEFT MOVE",
-        "seconds": 1.7642080000368878,
+        "seconds": 1.743529332918115,
         "reply": "UNTIL NOT WALL_RIGHT { MOVE } LEFT MOVE",
         "correct": true
       },
@@ -678,7 +678,7 @@
         "instruction": "Back up twice, then walk forward until there is a gap on your right. Turn right and walk forward once.",
         "expected": "REPEAT 2 { BACK } UNTIL NOT WALL_RIGHT { MOVE } RIGHT MOVE",
         "answer": "BACK BACK UNTIL NOT WALL_RIGHT { MOVE } RIGHT MOVE",
-        "seconds": 1.858670165995136,
+        "seconds": 1.8337354590184987,
         "reply": "BACK BACK UNTIL NOT WALL_RIGHT { MOVE } RIGHT MOVE",
         "correct": true
       },
@@ -686,7 +686,7 @@
         "instruction": "First turn left. Walk straight until the right-hand side is clear, then turn right and walk two squares.",
         "expected": "LEFT UNTIL NOT WALL_RIGHT { MOVE } RIGHT REPEAT 2 { MOVE }",
         "answer": "LEFT UNTIL NOT WALL_RIGHT { MOVE } RIGHT MOVE MOVE",
-        "seconds": 1.908020457951352,
+        "seconds": 1.909141540993005,
         "reply": "LEFT UNTIL NOT WALL_RIGHT { MOVE } RIGHT MOVE MOVE",
         "correct": true
       },
@@ -694,7 +694,7 @@
         "instruction": "Go forward until the right is open, then go forward two more squares and turn left.",
         "expected": "UNTIL NOT WALL_RIGHT { MOVE } REPEAT 2 { MOVE } LEFT",
         "answer": "UNTIL NOT WALL_RIGHT { MOVE } MOVE MOVE LEFT",
-        "seconds": 1.8599364580586553,
+        "seconds": 1.8300953330472112,
         "reply": "UNTIL NOT WALL_RIGHT { MOVE } MOVE MOVE LEFT",
         "correct": true
       },
@@ -702,7 +702,7 @@
         "instruction": "Turn left, then walk forward until a wall is ahead, then walk backward until there is no wall ahead.",
         "expected": "LEFT UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK }",
         "answer": "LEFT UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK }",
-        "seconds": 2.2028751249890774,
+        "seconds": 2.2034448749618605,
         "reply": "LEFT UNTIL WALL_AHEAD { MOVE } UNTIL NOT WALL_AHEAD { BACK }",
         "correct": true
       },
@@ -710,7 +710,7 @@
         "instruction": "Wall on the left? Then back up twice. No wall on the left? Then turn left and move forward.",
         "expected": "IF WALL_LEFT { BACK BACK } ELSE { LEFT MOVE }",
         "answer": "IF WALL_LEFT { BACK BACK } ELSE { LEFT MOVE }",
-        "seconds": 1.8585527499672025,
+        "seconds": 1.861090415972285,
         "reply": "IF WALL_LEFT { BACK BACK } ELSE { LEFT MOVE }",
         "correct": true
       },
@@ -718,7 +718,7 @@
         "instruction": "Only move forward if there is no wall ahead. If there is a wall ahead, turn right.",
         "expected": "IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }",
         "answer": "IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }",
-        "seconds": 1.8150110829155892,
+        "seconds": 1.7908300830749795,
         "reply": "IF NOT WALL_AHEAD { MOVE } ELSE { RIGHT }",
         "correct": true
       },
@@ -726,7 +726,7 @@
         "instruction": "If the right side is blocked, move forward two squares in a row. If the right side is open, turn right.",
         "expected": "IF WALL_RIGHT { MOVE MOVE } ELSE { RIGHT }",
         "answer": "IF WALL_RIGHT { MOVE MOVE } ELSE { RIGHT }",
-        "seconds": 1.8221107920398936,
+        "seconds": 1.8001679999288172,
         "reply": "IF WALL_RIGHT { MOVE MOVE } ELSE { RIGHT }",
         "correct": true
       },
@@ -734,7 +734,7 @@
         "instruction": "If there's a wall on your right, turn left and move forward. Otherwise, just move forward.",
         "expected": "IF WALL_RIGHT { LEFT MOVE } ELSE { MOVE }",
         "answer": "IF WALL_RIGHT { LEFT MOVE } ELSE { MOVE }",
-        "seconds": 1.863510958966799,
+        "seconds": 1.8355814999667928,
         "reply": "IF WALL_RIGHT { LEFT MOVE } ELSE { MOVE }",
         "correct": true
       },
@@ -742,7 +742,7 @@
         "instruction": "If there's no wall on your right, turn right and back up. If there is a wall, move forward and turn left.",
         "expected": "IF NOT WALL_RIGHT { RIGHT BACK } ELSE { MOVE LEFT }",
         "answer": "IF NOT WALL_RIGHT { RIGHT BACK } ELSE { MOVE LEFT }",
-        "seconds": 1.9097340420121327,
+        "seconds": 1.890437624999322,
         "reply": "IF NOT WALL_RIGHT { RIGHT BACK } ELSE { MOVE LEFT }",
         "correct": true
       },
@@ -750,7 +750,7 @@
         "instruction": "Check left. With a wall, turn right twice. Without a wall, move forward and turn right.",
         "expected": "IF WALL_LEFT { RIGHT RIGHT } ELSE { MOVE RIGHT }",
         "answer": "IF WALL_LEFT { RIGHT RIGHT } ELSE { MOVE RIGHT }",
-        "seconds": 1.8254056250443682,
+        "seconds": 1.8155173748964444,
         "reply": "IF WALL_LEFT { RIGHT RIGHT } ELSE { MOVE RIGHT }",
         "correct": true
       },
@@ -758,7 +758,7 @@
         "instruction": "Check for a wall on the left. If you find one, turn right. If you don't find one, turn left and back up.",
         "expected": "IF WALL_LEFT { RIGHT } ELSE { LEFT BACK }",
         "answer": "IF WALL_LEFT { RIGHT } ELSE { LEFT BACK }",
-        "seconds": 1.7972119170008227,
+        "seconds": 1.7544745829654858,
         "reply": "IF WALL_LEFT { RIGHT } ELSE { LEFT BACK }",
         "correct": true
       },
@@ -766,7 +766,7 @@
         "instruction": "Turn left to start. Then check your right: if there's a wall, move forward; if there's no wall, back up.",
         "expected": "LEFT IF WALL_RIGHT { MOVE } ELSE { BACK }",
         "answer": "LEFT IF WALL_RIGHT { MOVE } ELSE { BACK }",
-        "seconds": 1.771133416914381,
+        "seconds": 1.7516292079817504,
         "reply": "LEFT IF WALL_RIGHT { MOVE } ELSE { BACK }",
         "correct": true
       },
@@ -774,7 +774,7 @@
         "instruction": "For ten rounds, head forward until you're stopped by a wall. If your left side is also walled in, turn right; if not, turn left.",
         "expected": "REPEAT 10 { UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }",
         "answer": "REPEAT 10 { UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }",
-        "seconds": 2.5819495419273153,
+        "seconds": 2.56766083301045,
         "reply": "REPEAT 10 { UNTIL WALL_AHEAD { MOVE } IF WALL_LEFT { RIGHT } ELSE { LEFT } }",
         "correct": true
       },
@@ -782,7 +782,7 @@
         "instruction": "Walk forward 4 times. Before each step, if a wall is on your right, turn left first.",
         "expected": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
         "answer": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
-        "seconds": 1.9032872079405934,
+        "seconds": 1.8861584999831393,
         "reply": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
         "correct": true
       },
@@ -790,7 +790,7 @@
         "instruction": "Repeat 4 times: check if a wall is on your right, turn left if it is, then move forward once.",
         "expected": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
         "answer": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
-        "seconds": 1.9161273749778047,
+        "seconds": 1.8864339999854565,
         "reply": "REPEAT 4 { IF WALL_RIGHT { LEFT } MOVE }",
         "correct": true
       },
@@ -798,7 +798,7 @@
         "instruction": "Check if there's a wall ahead. If there is, back up until there's no wall ahead, then turn left and move forward four times. If there isn't, move forward four times.",
         "expected": "IF WALL_AHEAD { UNTIL NOT WALL_AHEAD { BACK } LEFT REPEAT 4 { MOVE } } ELSE { REPEAT 4 { MOVE } }",
         "answer": "IF WALL_AHEAD { UNTIL NOT WALL_AHEAD { BACK } LEFT MOVE MOVE MOVE } ELSE { MOVE MOVE MOVE }",
-        "seconds": 2.8163381669437513,
+        "seconds": 2.8038437090581283,
         "reply": "IF WALL_AHEAD { UNTIL NOT WALL_AHEAD { BACK } LEFT MOVE MOVE MOVE } ELSE { MOVE MOVE MOVE }",
         "correct": true
       },
@@ -806,7 +806,7 @@
         "instruction": "Drive forward until blocked. While doing so, if there is a wall on your right, turn left and move, and if there is a wall on your left, turn right and move. Do this four times.",
         "expected": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_RIGHT { LEFT MOVE } IF WALL_LEFT { RIGHT MOVE } MOVE } }",
         "answer": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_RIGHT { LEFT MOVE } ELSE IF WALL_LEFT { RIGHT MOVE } } }",
-        "seconds": 2.8723328330088407,
+        "seconds": 2.8578041249420494,
         "reply": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_RIGHT { LEFT MOVE } ELSE IF WALL_LEFT { RIGHT MOVE } } }",
         "correct": false
       },
@@ -814,7 +814,7 @@
         "instruction": "Go ahead until you cannot move. On each step, if there is a wall on your left, turn right; if there is a wall on your right, turn left. Repeat four times.",
         "expected": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_LEFT { RIGHT } IF WALL_RIGHT { LEFT } MOVE } }",
         "answer": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_LEFT { RIGHT } } } { UNTIL WALL_AHEAD { IF WALL_RIGHT { LEFT } } }",
-        "seconds": 3.097662915941328,
+        "seconds": 3.070674250018783,
         "reply": "REPEAT 4 { UNTIL WALL_AHEAD { IF WALL_LEFT { RIGHT } } } { UNTIL WALL_AHEAD { IF WALL_RIGHT { LEFT } } }",
         "correct": false
       },
@@ -822,7 +822,7 @@
         "instruction": "If there's a wall on your right, do the following twice: move forward, turn right, move forward, turn right. If there's no wall on your right, just move forward twice.",
         "expected": "IF WALL_RIGHT { REPEAT 2 { MOVE RIGHT MOVE RIGHT } } ELSE { REPEAT 2 { MOVE } }",
         "answer": "IF WALL_RIGHT { MOVE RIGHT MOVE RIGHT } ELSE { MOVE MOVE }",
-        "seconds": 2.07374024996534,
+        "seconds": 2.048311874968931,
         "reply": "IF WALL_RIGHT { MOVE RIGHT MOVE RIGHT } ELSE { MOVE MOVE }",
         "correct": false
       },
@@ -830,15 +830,15 @@
         "instruction": "Eight times: walk until you reach a wall, back up one square, then turn right.",
         "expected": "REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK RIGHT }",
         "answer": "REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK RIGHT }",
-        "seconds": 2.045391415944323,
+        "seconds": 2.0643682919908315,
         "reply": "REPEAT 8 { UNTIL WALL_AHEAD { MOVE } BACK RIGHT }",
         "correct": true
       },
       {
-        "instruction": "Grab that box and carry it over to the corner of the room.",
+        "instruction": "Set a timer for five minutes.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.2552227500127628,
+        "seconds": 1.2103051249869168,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -846,15 +846,15 @@
         "instruction": "Teleport to the square on the other side of the grid.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.242338415933773,
+        "seconds": 1.2116318750195205,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
       {
-        "instruction": "Collect all the scattered coins and put them in a bag.",
+        "instruction": "Charge your battery before you go.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.235538374981843,
+        "seconds": 1.2152467080159113,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -862,7 +862,7 @@
         "instruction": "Sweep the dust into a pile in the corner.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.237665166030638,
+        "seconds": 1.2199922919971868,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -870,7 +870,7 @@
         "instruction": "Stop when you feel the floor get hot under you.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.2390536658931524,
+        "seconds": 1.2300044579897076,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
@@ -878,23 +878,23 @@
         "instruction": "Stack the three cans on top of each other.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.2401454579085112,
+        "seconds": 1.2356925420463085,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
       {
-        "instruction": "Take a couple of apples from the basket.",
+        "instruction": "Dig a hole in the middle of the floor.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.244387208018452,
+        "seconds": 1.233720124932006,
         "reply": "IMPOSSIBLE",
         "correct": true
       },
       {
-        "instruction": "Listen for a bell and move forward when you hear it ring.",
+        "instruction": "Water the plants by the window.",
         "expected": "IMPOSSIBLE",
         "answer": "IMPOSSIBLE",
-        "seconds": 1.2468334580771625,
+        "seconds": 1.2527452919166535,
         "reply": "IMPOSSIBLE",
         "correct": true
       }

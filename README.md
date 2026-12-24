@@ -128,12 +128,16 @@ uv run python -m tell_the_robot.train --out adapters/new_run
 
 ## Results on the test set
 
-Run once, after the adapter was chosen.
+Run after the adapter was chosen, and then a second time. Four of the eight `IMPOSSIBLE` test
+items turned out to be close to training requests (carrying, hearing a sound, collecting and
+taking objects), which the automatic check missed. They were replaced with unrelated requests
+and the comparison was run again. Nothing was retrained. Both runs gave 13 and 37 of 48, with
+the same failed cases. The first run is kept in `results/comparison_test_first_run.json`.
 
 | | Original | Adapted |
 |---|---|---|
 | Correct (of 48) | 13 (27%) | 37 (77%) |
-| Average time per example | 2.42 s | 1.81 s |
+| Average time per example | 2.40 s | 1.79 s |
 
 | Category (of 8) | Original | Adapted |
 |---|---|---|
@@ -178,19 +182,16 @@ stressed precise, unambiguous sentences, so training and test examples share tha
 - Reviewed all 54 by hand. Five labels were wrong (for example, a rectangle that turned twice
   at each corner), and the second model had flagged all five. The changes are in
   `data/v2/corrections.md`.
-- Found that the automatic overlap check is too weak for `IMPOSSIBLE` items: it compares request
-  names exactly, so `hop` in the casual test counts as different from version 1's
-  `hop two squares`. These items will be replaced before the sets are locked.
+- Replaced five `IMPOSSIBLE` items that paraphrased version 1 requests, which the exact-name
+  check had missed. Both casual sets are now locked.
 
 No model has been run on the casual sets and nothing has been retrained. The results above are
 for version 1, which is what the tool loads.
 
 ## Limitations
 
-- The overlap check for `IMPOSSIBLE` items compares request names exactly. Four of the eight
-  in the test set are close to training requests: carrying, hearing a sound, collecting
-  objects and taking objects. Both models answered all eight correctly, so these items do not
-  account for any of the difference between them.
+- The overlap check for `IMPOSSIBLE` items compares request names exactly, so close
+  paraphrases have to be caught by reading them.
 - Instructions phrased unlike the training data are often refused or misread.
 - "Turn around", shapes and long nested instructions are the weakest areas on the test set.
 - The test sentences were written by the same model that wrote the training ones, so the score
