@@ -2,6 +2,7 @@
 
     uv run python -m tell_the_robot.compare                     # the test set
     uv run python -m tell_the_robot.compare --split validation
+    uv run python -m tell_the_robot.compare --show              # show saved results, run nothing
 
 The adapted model is loaded once. The original is the same weights with the adapter switched
 off, so prompt, decoding, output limit, precision and hardware are the same for both.
@@ -15,7 +16,10 @@ import subprocess
 from dataclasses import asdict
 from pathlib import Path
 
+from rich.console import Console
+
 from tell_the_robot import model as base
+from tell_the_robot.display import show_comparison
 from tell_the_robot.logging_setup import setup_logging
 from tell_the_robot.prompts import build_messages
 from tell_the_robot.reply import program_line
@@ -40,11 +44,17 @@ def main(argv: "list[str] | None" = None) -> int:
     parser = argparse.ArgumentParser(description="Compare the original and adapted model.")
     parser.add_argument("--split", choices=("validation", "test"), default="test")
     parser.add_argument("--adapter", default=ADAPTER)
+    parser.add_argument("--show", action="store_true", help="show saved results without running")
     args = parser.parse_args(argv)
     setup_logging()
+    rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
+    categories = [row["category"] for row in rows]
+    path = Path("results") / f"comparison_{args.split}.json"
+    if args.show:
+        show_comparison(Console(), json.loads(path.read_text(encoding="utf-8")), categories)
+        return 0
 
     train = json.loads(Path("data/train.json").read_text(encoding="utf-8"))
-    rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
     record = json.loads((Path(args.adapter).parent / "training_record.json").read_text(encoding="utf-8"))
     model, tokenizer = base.load(args.adapter)
     base.generate(model, tokenizer, build_messages(PROMPT, "Turn left.", train))  # warm up, not timed
@@ -64,31 +74,20 @@ def main(argv: "list[str] | None" = None) -> int:
                 Answer(row["instruction"], row["program"], program_line(reply), seconds))
 
     summaries = {version: summarize(answers[version]) for version in VERSIONS}
-    for index, row in enumerate(rows):
-        print(f"\n{index + 1}. {row['instruction']}\n   expected: {row['program']}")
-        for version in VERSIONS:
-            answer = answers[version][index]
-            mark = "wrong" if answer in summaries[version].failed else "right"
-            print(f"   {version:9} {mark}: {answer.answer[:150]}")
-
     report = {"model": base.MODEL_ID, "revision": base.REVISION, "adapter": args.adapter,
               "prompt": PROMPT, "messages": build_messages(PROMPT, "", train)[:-1],
               "decoding": base.DECODING, "precision": str(model.dtype), "split": args.split,
               "hardware": hardware(model.device.type),
               "training_seconds": record["epochs"][-1]["seconds_so_far"]}
-    print(f"\n{args.split}: {len(rows)} examples | {report['hardware']} | "
-          f"training took {report['training_seconds'] / 60:.0f} minutes")
     for version, summary in summaries.items():
         failed = [index + 1 for index, a in enumerate(answers[version]) if a in summary.failed]
-        print(f"{version:9} score {summary.correct}/{summary.count} = {summary.score:.0%}, "
-              f"average {summary.average_seconds:.2f}s, failed cases: {failed}")
         report[version] = {"correct": summary.correct, "count": summary.count, "score": summary.score,
                            "average_seconds": summary.average_seconds, "failed": failed,
                            "answers": [asdict(a) | {"reply": r, "correct": a not in summary.failed}
                                        for a, r in zip(answers[version], replies[version])]}
-    path = Path("results") / f"comparison_{args.split}.json"
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     logger.info("saved %s", path)
+    show_comparison(Console(), report, categories)
     return 0
 
 
