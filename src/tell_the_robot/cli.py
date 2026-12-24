@@ -95,8 +95,11 @@ def show_error(console: Console, title: str, error: Exception) -> None:
 def answer_loop(console: Console, ask) -> None:
     console.print("\nType an instruction for the robot, or [bold]exit[/] to leave.")
     console.print("[dim]Every instruction starts the robot on the same spot of the same map.[/]")
-    console.print("\nThe robot goes [bold]forward[/], goes [bold]back[/] and [bold]turns[/]. "
-                  "It has no up or down, so use full phrases:")
+    console.print("\nYou watch the map from above, but directions are [bold]the robot's own[/], "
+                  "as if you were standing where it is:")
+    console.print("[bold]forward[/] is wherever its arrow points, and [bold]left[/] and "
+                  "[bold]right[/] turn it. There is no up or down.")
+    console.print("\nTry:")
     for example in EXAMPLES:
         console.print(f"  [cyan]•[/] {example}")
     while True:
