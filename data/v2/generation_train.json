@@ -1,0 +1,71 @@
+{
+  "model": "meta/muse-glimmer-1.5",
+  "settings": {
+    "temperature": 0.9,
+    "max_tokens": 8000,
+    "reasoning": {
+      "effort": "low"
+    }
+  },
+  "checker": "mistralai/mistral-5-flash",
+  "generated_at": "2026-12-24T07:56:20.118027+00:00",
+  "system_prompt": "You write training data for a model that turns one English instruction into a program for a robot on a square grid. The model never sees the map.\n\nThe language:\nMOVE (forward one square), BACK (backward one square, no turning), LEFT, RIGHT (turn on the spot)\nREPEAT n { ... }   n is 2 to 20\nUNTIL condition { ... }   repeat the block until the condition is true\nIF condition { ... }   and   IF condition { ... } ELSE { ... }\nConditions: WALL_AHEAD, WALL_LEFT, WALL_RIGHT, NOT condition. A wall is the grid edge or a blocked square.\nIMPOSSIBLE (alone) when the robot cannot do what was asked.\n\nRules:\n- Vague amounts (\"a bit\", \"a few\") are IMPOSSIBLE.\n- A square with no turn direction given turns right.\n- Moving into a wall does nothing. Never write a loop that could run forever.\n- The program must do exactly what the instruction says, on any grid. No extra commands.\n- Never add an IF, UNTIL or condition that the instruction does not state. \"Only if it is clear\" must be checked right before each step it applies to, facing the way the robot will go.\n- \"Back up until ...\" repeats BACK inside the loop: UNTIL condition { BACK }. Never write MOVE there.\n- A shape described in full is drawn in full: every side, as many times as asked. A rectangle has four sides. Every step and turn the instruction mentions appears in the program, and nothing else.\n- Only write instructions that can be read one way. Never use \"a couple\", \"whole thing\" or \"repeat this until\".\n\nCasual wording:\n- A step count with no other verb moves forward: \"go 3\", \"forward 3\", \"up 3\" and \"move up 3\" mean MOVE MOVE MOVE.\n- No count means one square.\n- A bare \"left\" or \"right\" only turns. With a verb of movement (\"go\", \"move\", \"walk\", \"head\"), turn that way and then move forward: \"go left 2\" is LEFT MOVE MOVE.\n- \"back\" or \"back up\" moves backward without turning.\n- \"turn around\" is LEFT LEFT.\n- \"down\" is not something the robot understands: IMPOSSIBLE.\n\nWrite the way a person types quickly to a robot: short, informal, lowercase, few words, shorthand such as \"fwd\", \"then\" or commas, the odd typo. Never a full formal sentence.\nEach instruction must have only one reasonable meaning under the rules above.\nFor IMPOSSIBLE, \"request\" names the unsupported thing in a few words (such as \"jump\"); otherwise \"request\" is an empty string.\nUse \"go left\", \"go right\", \"move left\", \"move right\", \"up 2\" and shape words (square, rectangle, U shape) often, on their own and inside longer requests.",
+  "category_briefs": {
+    "simple": "only MOVE, BACK, LEFT and RIGHT, with no blocks. Vary the length from 1 to 6 commands.",
+    "repeat": "use REPEAT, with no UNTIL or IF. At least 14 of the 20 must repeat two or more commands together: squares, rectangles, stairs, zigzags, U-shaped paths, nested repeats. Describe the shape or pattern the way a person would. Vary counts and what comes before and after.",
+    "until": "use UNTIL, with no IF. Vary the condition and add different turns or steps before and after.",
+    "if": "use IF, sometimes with ELSE, with no UNTIL. Vary the condition and both blocks.",
+    "combined": "combine at least two of REPEAT, UNTIL and IF.",
+    "impossible": "things this robot cannot do, or vague amounts. The program is IMPOSSIBLE. Give every example a different request."
+  },
+  "focus": {
+    "simple": [
+      "mostly one or two commands",
+      "going backward",
+      "turning around",
+      "five or six commands"
+    ],
+    "repeat": [
+      "squares and rectangles",
+      "stairs and zigzags",
+      "U-shapes and nested repeats",
+      "backing up and turning on the spot",
+      "patterns with a few steps before or after"
+    ],
+    "until": [
+      "a wall ahead",
+      "waiting for a gap on the left",
+      "waiting for a gap on the right",
+      "going backward",
+      "turning on the spot until the way is clear",
+      "two loops in a row"
+    ],
+    "if": [
+      "a wall ahead",
+      "a wall on the left",
+      "a wall on the right",
+      "an open side",
+      "no ELSE"
+    ],
+    "combined": [
+      "REPEAT around IF",
+      "REPEAT around UNTIL",
+      "IF inside UNTIL",
+      "IF around REPEAT",
+      "UNTIL followed by IF",
+      "shapes that react to walls"
+    ],
+    "impossible": [
+      "moving in ways it cannot",
+      "handling objects",
+      "sensing, sound and light",
+      "vague amounts",
+      "distances, coordinates and compass directions"
+    ]
+  },
+  "usage": {
+    "calls": 7,
+    "cost_usd": 0.00845736
+  },
+  "checker_cost_usd": 0.0017725300000000002
+}
