@@ -23,16 +23,20 @@ def main(argv: "list[str] | None" = None) -> int:
     parser = argparse.ArgumentParser(description="Score a model on one split.")
     parser.add_argument("--prompt", choices=VARIANTS, required=True)
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
+    parser.add_argument("--data", type=Path, default=Path("data"),
+                        help="folder of the split to score; worked examples always come from data/")
     parser.add_argument("--adapter", help="folder of a trained adapter; omit for the original model")
     parser.add_argument("--tiny", action="store_true", help="only the tiny training examples")
     args = parser.parse_args(argv)
     setup_logging()
 
     train = json.loads(Path("data/train.json").read_text(encoding="utf-8"))
-    rows = json.loads(Path(f"data/{args.split}.json").read_text(encoding="utf-8"))
+    rows = json.loads((args.data / f"{args.split}.json").read_text(encoding="utf-8"))
     if args.tiny:
         rows = tiny_subset(train)
     split = "tiny" if args.tiny else args.split  # "tiny" is a few training examples
+    if args.data != Path("data"):
+        split = f"{args.data.name}_{split}"  # never overwrite the version 1 results
     model, tokenizer = base.load(args.adapter)
     answers, replies = [], []
     for number, row in enumerate(rows, 1):
