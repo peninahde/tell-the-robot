@@ -30,6 +30,11 @@ PROMPT = "rules_chat_examples"             # chosen on validation
 LOG_FILE = ROOT / "logs/tell_the_robot.log"
 MODES = ("original", "adapted")
 EXIT_WORDS = ("exit", "quit")
+EXAMPLES = ("turn right",
+            "go forward 3 steps",
+            "back up 2 squares",
+            "go forward until you reach a wall, then turn right",
+            "draw a square with sides of 3 steps")
 
 
 def load_session(mode: str, adapter: Path):
@@ -90,6 +95,10 @@ def show_error(console: Console, title: str, error: Exception) -> None:
 def answer_loop(console: Console, ask) -> None:
     console.print("\nType an instruction for the robot, or [bold]exit[/] to leave.")
     console.print("[dim]Every instruction starts the robot on the same spot of the same map.[/]")
+    console.print("\nThe robot goes [bold]forward[/], goes [bold]back[/] and [bold]turns[/]. "
+                  "It has no up or down, so use full phrases:")
+    for example in EXAMPLES:
+        console.print(f"  [cyan]•[/] {example}")
     while True:
         console.print()
         instruction = console.input("[bold cyan]you   > [/]").strip()
