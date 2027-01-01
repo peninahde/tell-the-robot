@@ -1,6 +1,15 @@
 # Tell the Robot
 
-Type an instruction in plain English and get a short program for a robot on a grid.
+**A 1.7B open language model, fine-tuned on a laptop to turn plain English into robot programs. Correct programs on 48 unseen instructions rose from 13 (27%) to 37 (77%).**
+
+[Watch the demo](https://drive.google.com/file/d/1N52JMl5U9zcwUJpFdldO1hTJkpw4A8nh/view)
+
+- **Scored by behaviour:** an answer counts only if the robot walks the same path on every test grid
+- **Trained in 63 minutes** on an Apple M3 with 16 GB, using LoRA and 240 examples
+- **Improved after real use:** trying the tool by hand exposed a weakness the test set missed. Version 2 raised casual wording from 15 to 22 out of 30
+- **135 tests**, all offline
+
+Type an instruction and get a short program for a robot on a grid.
 
 A small open model, [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) by Liquid AI
 (LFM Open License v1.0, revision `f72dfe953f534820b0cbbbff63b003fd2d43ced5`), is fine-tuned
@@ -95,7 +104,7 @@ checked by hand before any model was scored, and the changes are in `data/correc
 uv run python -m tell_the_robot.generate --dry-run   # show the prompt and limits, call nothing
 ```
 
-Generating again needs a course OpenRouter key in `.env` (copy `.env.example`), and the script
+Generating again needs an OpenRouter key in `.env` (copy `.env.example`), and the script
 will not overwrite existing data.
 
 ## The original model
